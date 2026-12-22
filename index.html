@@ -1,40 +1,501 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f7fb">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f7fb">
 <meta name="description" content="Aarambh Gaze — eye-relative gaze tracking and accessible browser interaction.">
 <title>Aarambh Gaze — Look beyond limitations</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1b2c43;--muted:#8290a3;--blue:#527eae;--navy:#244a73;--gold:#b89459;--line:#7893b122;--glass:#ffffffb8;--shadow:0 18px 55px #29466512;font-family:"DM Sans",sans-serif;color:var(--ink)}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 4%,#dce9f9b8,transparent 33%),radial-gradient(ellipse at 10% 80%,#efe5d3a8,transparent 32%),linear-gradient(135deg,#f8f9fc,#edf2f8);overflow-x:hidden}.app{max-width:1600px;min-height:100vh;margin:auto;padding:16px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px}.glass{background:var(--glass);border:1px solid #ffffffdd;box-shadow:var(--shadow),inset 0 1px 0 #fff;backdrop-filter:blur(25px) saturate(145%);-webkit-backdrop-filter:blur(25px) saturate(145%)}aside{height:calc(100vh - 32px);min-height:560px;position:sticky;top:16px;border-radius:24px;padding:22px 14px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:0 7px 28px}.mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#24486f,#83a6ce);color:#fff;font:800 18px Manrope;box-shadow:0 8px 18px #365f8d35}.brand b{font:800 12px Manrope;letter-spacing:1.4px}.brand b em{color:var(--blue);font-style:normal}.brand small{display:block;font-size:8px;color:#9aa7b7;letter-spacing:1.5px;margin-top:4px}.navlabel,.eyebrow,.kicker{font-size:9px;font-weight:700;letter-spacing:1.5px;color:#95a2b2}.navlabel{padding:0 10px 10px}.nav{display:grid;gap:5px}.nav button{border:0;border-radius:12px;background:transparent;height:42px;text-align:left;padding:0 12px;color:#76869b;font:600 11px "DM Sans";cursor:pointer}.nav button span{display:inline-block;width:25px;font-size:15px}.nav button.active,.nav button:hover{background:#e6eef8c9;color:#294f78;box-shadow:inset 0 0 0 1px #8eaccb24}.sidebottom{margin-top:auto;padding:13px 10px;border:1px solid var(--line);border-radius:14px;background:#eef3f9a6}.sidebottom b{font-size:10px}.sidebottom p{font-size:9px;line-height:1.55;color:#8b98a9;margin:5px 0 0}.main{min-width:0;padding:0 15px}.top{height:57px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:25px}.crumb{font-size:9px;color:#9aa7b5;letter-spacing:1.2px}.crumb b{color:#526983}.pill{font-size:9px;color:#8190a3;padding:8px 12px;border:1px solid var(--line);border-radius:30px;background:#ffffff91}.pill.live{color:#548466}.view{display:none;animation:up .3s ease}.view.active{display:block}@keyframes up{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}h1,h2,h3,p{margin-top:0}.eyebrow{display:flex;align-items:center;gap:8px}.eyebrow:before{content:"";width:20px;height:1px;background:var(--gold)}.hero{min-height:290px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:12px 2%}.hero h1{font:500 clamp(40px,5vw,65px)/1.05 Manrope;letter-spacing:-3.5px;margin:18px 0 14px}.hero h1 em,.page h1 em{font-style:normal;color:#688ab4}.lead{max-width:430px;color:#8492a5;font-size:12px;line-height:1.8}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:11px;padding:12px 16px;font:700 10px "DM Sans";cursor:pointer;transition:.2s}.btn.primary{background:linear-gradient(120deg,#294d75,#6d93be);color:#fff;box-shadow:0 8px 20px #3a628f35}.btn.secondary{background:#ffffffb8;color:#60748e;border:1px solid var(--line)}.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}.eyeart{height:270px;display:grid;place-items:center;position:relative;overflow:hidden}.orbit{position:absolute;width:280px;height:220px;border:1px solid #8eabc72c;border-radius:50%;transform:rotate(-25deg)}.orbit:after{content:"";position:absolute;inset:-27px;border:1px solid #b8945930;border-radius:50%;transform:rotate(50deg)}.eyeorb{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff,#d8e6f6 46%,#ffffff74);box-shadow:0 16px 50px #527ba536,inset 0 0 22px #fff;z-index:1}.iris-art{width:94px;height:94px;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#294d72 0 2px,#668bb5 3px 5px,#a9bfd7 6px 7px);box-shadow:0 0 30px #5a80aa60,inset 0 0 0 7px #ffffff36;position:relative}.pupil{width:35px;height:35px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#536980,#172b44 65%,#071729)}.shine{position:absolute;width:12px;height:12px;border-radius:50%;background:white;top:20px;right:23px}.artlabel{position:absolute;right:4%;top:25px;color:#71869e;font-size:8px;letter-spacing:1.2px}.artlabel small{display:block;color:#b49664;margin-top:5px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:7px 0 28px}.metric{border-radius:15px;padding:14px;min-height:91px}.metric span{display:block;color:#93a0b0;font-size:8px;letter-spacing:1px}.metric b{display:block;font:700 17px Manrope;margin:7px 0 2px}.metric small{font-size:9px;color:#9aa7b5}.sectiontitle{display:flex;justify-content:space-between;align-items:end;margin-bottom:12px}.sectiontitle h2{font:700 21px Manrope;margin:5px 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.card{border-radius:15px;padding:16px;min-height:98px}.card b{font-size:11px}.card p{font-size:9px;line-height:1.6;color:#8997a8;margin:7px 0 0}.page{margin:3px 0 20px}.page h1{font:500 clamp(34px,4vw,47px) Manrope;letter-spacing:-2px;margin:9px 0}.page p{font-size:11px;line-height:1.65;color:#8391a4;max-width:670px;margin:0}.trackgrid{display:grid;grid-template-columns:1.35fr .85fr;gap:13px}.panel{padding:15px;border-radius:18px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.panelhead b{font:700 13px Manrope}.tiny{font-size:8px;letter-spacing:1.3px;color:#98a5b4}.camera{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:13px;background:linear-gradient(135deg,#1b2e46,#40678e)}.camera video,.camera canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.camera video{opacity:0}.camera video.ready{opacity:1}.camera canvas{pointer-events:none}.placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#e3edf8;gap:8px;font-size:10px}.placeholder strong{font:600 12px Manrope}.camera.hasvideo .placeholder{display:none}.camfoot{display:flex;justify-content:space-between;margin-top:10px;font-size:9px;color:#8b99aa}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px;border:1px solid var(--line);border-radius:12px;background:#ffffff7a}.stat span{font-size:8px;color:#93a1b2;letter-spacing:1px}.stat b{display:block;font:700 15px Manrope;margin:6px 0}.stat small{font-size:8px;color:#95a2b1}.statuslist{margin-top:12px;border-top:1px solid var(--line)}.statusrow{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line);font-size:9px;color:#8090a4}.statusrow b{color:#506b8a}.hint{background:#edf3f9b8;border:1px solid #dce7f3;border-radius:11px;padding:10px;margin-top:11px;font-size:9px;color:#7e8ea2;line-height:1.55}.calbox{height:380px;border-radius:16px;background:radial-gradient(circle at center,#fff,#e8eff7);border:1px solid #fff;position:relative;overflow:hidden}.calbox:before,.calbox:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #9bb3cd26;border-radius:50%;width:240px;height:240px}.calbox:after{width:350px;height:350px}.cal-target{position:absolute;width:18px;height:18px;border-radius:50%;background:#5a84b2;border:4px solid white;box-shadow:0 0 0 8px #5a84b228;transform:translate(-50%,-50%);z-index:2}.calcenter{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}.calcenter b{font:700 13px Manrope}.calcenter span{font-size:9px;color:#8e9bab;margin-top:6px}.calcontrols{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:9px;color:#909eae}.keyboard{border-radius:18px;padding:16px}.composer{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;background:#ffffffa8;padding:13px;font:12px "DM Sans";color:var(--ink);resize:vertical}.keys{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px}.key{min-height:41px;border:1px solid #fff;border-radius:9px;background:linear-gradient(#fff,#eef3f8);box-shadow:0 3px 8px #304a6810;color:#526b88;font:700 10px Manrope;cursor:pointer}.key:hover,.key.gazehover{background:#e1ebf7;border-color:#a8c0db}.key.space{grid-column:span 4}.key.wide{grid-column:span 2}.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}.setting{padding:17px;border-radius:16px}.setting h3{font:700 13px Manrope;margin:8px 0 5px}.setting p{font-size:9px;line-height:1.6;color:#8997a8}.range{display:flex;align-items:center;gap:12px}.range input{width:100%;accent-color:#648ab5}.range b{font-size:10px;color:#6685a8;min-width:42px}.cursor{position:fixed;z-index:9998;display:none;pointer-events:none;width:24px;height:24px;border:2px solid white;border-radius:50%;box-shadow:0 0 0 2px #416d9b,0 4px 15px #15385b55;transform:translate(-50%,-50%)}.cursor:after{content:"";position:absolute;inset:7px;background:#4a7cae;border-radius:50%}.cursor.show{display:block}.cursor.click{transform:translate(-50%,-50%) scale(.7);background:#b8945966}.gazehover{outline:2px solid #84a9d0!important;outline-offset:2px!important}.overlay{position:fixed;inset:0;background:#edf3f8ed;backdrop-filter:blur(18px);z-index:9990;display:none}.overlay.show{display:block}.target{position:absolute;width:22px;height:22px;border-radius:50%;background:#557fae;border:4px solid white;box-shadow:0 0 0 8px #557fae30;transform:translate(-50%,-50%);animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 13px #557fae12}}.overlaytext{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);text-align:center;min-width:250px}.overlaytext b{font:700 14px Manrope}.overlaytext p{font-size:10px;color:#8292a5;margin:6px 0}.progress{height:5px;background:#dbe4ef;border-radius:6px;overflow:hidden}.progress i{display:block;background:linear-gradient(90deg,#5c85b4,#b89459);height:100%;width:0}.toast{position:fixed;z-index:10000;bottom:24px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#203852ed;color:white;border-radius:11px;padding:11px 16px;font-size:10px;transition:.2s;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}footer{font-size:8px;letter-spacing:1px;color:#9aa7b5;padding:22px 2px 8px;display:flex;justify-content:space-between}
-@media(max-width:950px){.app{grid-template-columns:1fr;padding:10px}aside{height:auto;min-height:0;position:relative;padding:13px;border-radius:18px}.brand{padding:0 4px 12px}.navlabel,.sidebottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;height:36px}.main{padding:0 4px}.trackgrid{grid-template-columns:1fr}}
-@media(max-width:620px){.hero{grid-template-columns:1fr}.eyeart{height:180px;grid-row:1}.hero h1{font-size:43px}.metrics{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.settings{grid-template-columns:1fr}.keys{grid-template-columns:repeat(5,1fr)}.page{margin-top:8px}.top{margin-bottom:17px}.calbox{height:320px}}
+
+:root{--ink:#1b2c43;--muted:#8290a3;--blue:#527eae;--navy:#244a73;--gold:#b89459;--line:#7893b122;--glass:#ffffffb8;--shadow:0 18px 55px #29466512;font-family:"DM Sans",sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 4%,#dce9f9b8,transparent 33%),radial-gradient(ellipse at 10% 80%,#efe5d3a8,transparent 32%),linear-gradient(135deg,#f8f9fc,#edf2f8);overflow-x:hidden}
+.app{max-width:1600px;min-height:100vh;margin:auto;padding:16px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px}
+.glass{background:var(--glass);border:1px solid #ffffffdd;box-shadow:var(--shadow),inset 0 1px 0 #fff;backdrop-filter:blur(25px) saturate(145%);-webkit-backdrop-filter:blur(25px) saturate(145%)}
+aside{height:calc(100vh - 32px);min-height:560px;position:sticky;top:16px;border-radius:24px;padding:22px 14px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:0 7px 28px}
+.mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#24486f,#83a6ce);color:#fff;font:800 18px Manrope;box-shadow:0 8px 18px #365f8d35}
+.brand b{font:800 12px Manrope;letter-spacing:1.4px}
+.brand b em{color:var(--blue);font-style:normal}
+.brand small{display:block;font-size:8px;color:#9aa7b7;letter-spacing:1.5px;margin-top:4px}
+.navlabel,.eyebrow,.kicker{font-size:9px;font-weight:700;letter-spacing:1.5px;color:#95a2b2}
+.navlabel{padding:0 10px 10px}
+.nav{display:grid;gap:5px}
+.nav button{border:0;border-radius:12px;background:transparent;height:42px;text-align:left;padding:0 12px;color:#76869b;font:600 11px "DM Sans";cursor:pointer}
+.nav button span{display:inline-block;width:25px;font-size:15px}
+.nav button.active,.nav button:hover{background:#e6eef8c9;color:#294f78;box-shadow:inset 0 0 0 1px #8eaccb24}
+.sidebottom{margin-top:auto;padding:13px 10px;border:1px solid var(--line);border-radius:14px;background:#eef3f9a6}
+.sidebottom b{font-size:10px}
+.sidebottom p{font-size:9px;line-height:1.55;color:#8b98a9;margin:5px 0 0}
+.main{min-width:0;padding:0 15px}
+.top{height:57px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:25px}
+.crumb{font-size:9px;color:#9aa7b5;letter-spacing:1.2px}
+.crumb b{color:#526983}
+.pill{font-size:9px;color:#8190a3;padding:8px 12px;border:1px solid var(--line);border-radius:30px;background:#ffffff91}
+.pill.live{color:#548466}
+.view{display:none;animation:up .3s ease}
+.view.active{display:block}
+@keyframes up{from{opacity:0;transform:translateY(7px)}
+to{opacity:1;transform:none}
+}
+h1,h2,h3,p{margin-top:0}
+.eyebrow{display:flex;align-items:center;gap:8px}
+.eyebrow:before{content:"";width:20px;height:1px;background:var(--gold)}
+.hero{min-height:290px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:12px 2%}
+.hero h1{font:500 clamp(40px,5vw,65px)/1.05 Manrope;letter-spacing:-3.5px;margin:18px 0 14px}
+.hero h1 em,.page h1 em{font-style:normal;color:#688ab4}
+.lead{max-width:430px;color:#8492a5;font-size:12px;line-height:1.8}
+.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.btn{border:0;border-radius:11px;padding:12px 16px;font:700 10px "DM Sans";cursor:pointer;transition:.2s}
+.btn.primary{background:linear-gradient(120deg,#294d75,#6d93be);color:#fff;box-shadow:0 8px 20px #3a628f35}
+.btn.secondary{background:#ffffffb8;color:#60748e;border:1px solid var(--line)}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.eyeart{height:270px;display:grid;place-items:center;position:relative;overflow:hidden}
+.orbit{position:absolute;width:280px;height:220px;border:1px solid #8eabc72c;border-radius:50%;transform:rotate(-25deg)}
+.orbit:after{content:"";position:absolute;inset:-27px;border:1px solid #b8945930;border-radius:50%;transform:rotate(50deg)}
+.eyeorb{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff,#d8e6f6 46%,#ffffff74);box-shadow:0 16px 50px #527ba536,inset 0 0 22px #fff;z-index:1}
+.iris-art{width:94px;height:94px;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#294d72 0 2px,#668bb5 3px 5px,#a9bfd7 6px 7px);box-shadow:0 0 30px #5a80aa60,inset 0 0 0 7px #ffffff36;position:relative}
+.pupil{width:35px;height:35px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#536980,#172b44 65%,#071729)}
+.shine{position:absolute;width:12px;height:12px;border-radius:50%;background:white;top:20px;right:23px}
+.artlabel{position:absolute;right:4%;top:25px;color:#71869e;font-size:8px;letter-spacing:1.2px}
+.artlabel small{display:block;color:#b49664;margin-top:5px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:7px 0 28px}
+.metric{border-radius:15px;padding:14px;min-height:91px}
+.metric span{display:block;color:#93a0b0;font-size:8px;letter-spacing:1px}
+.metric b{display:block;font:700 17px Manrope;margin:7px 0 2px}
+.metric small{font-size:9px;color:#9aa7b5}
+.sectiontitle{display:flex;justify-content:space-between;align-items:end;margin-bottom:12px}
+.sectiontitle h2{font:700 21px Manrope;margin:5px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{border-radius:15px;padding:16px;min-height:98px}
+.card b{font-size:11px}
+.card p{font-size:9px;line-height:1.6;color:#8997a8;margin:7px 0 0}
+.page{margin:3px 0 20px}
+.page h1{font:500 clamp(34px,4vw,47px) Manrope;letter-spacing:-2px;margin:9px 0}
+.page p{font-size:11px;line-height:1.65;color:#8391a4;max-width:670px;margin:0}
+.trackgrid{display:grid;grid-template-columns:1.35fr .85fr;gap:13px}
+.panel{padding:15px;border-radius:18px}
+.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.panelhead b{font:700 13px Manrope}
+.tiny{font-size:8px;letter-spacing:1.3px;color:#98a5b4}
+.camera{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:13px;background:linear-gradient(135deg,#1b2e46,#40678e)}
+.camera video,.camera canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.camera video{opacity:0}
+.camera video.ready{opacity:1}
+.camera canvas{pointer-events:none}
+.placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#e3edf8;gap:8px;font-size:10px}
+.placeholder strong{font:600 12px Manrope}
+.camera.hasvideo .placeholder{display:none}
+.camfoot{display:flex;justify-content:space-between;margin-top:10px;font-size:9px;color:#8b99aa}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{padding:12px;border:1px solid var(--line);border-radius:12px;background:#ffffff7a}
+.stat span{font-size:8px;color:#93a1b2;letter-spacing:1px}
+.stat b{display:block;font:700 15px Manrope;margin:6px 0}
+.stat small{font-size:8px;color:#95a2b1}
+.statuslist{margin-top:12px;border-top:1px solid var(--line)}
+.statusrow{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line);font-size:9px;color:#8090a4}
+.statusrow b{color:#506b8a}
+.hint{background:#edf3f9b8;border:1px solid #dce7f3;border-radius:11px;padding:10px;margin-top:11px;font-size:9px;color:#7e8ea2;line-height:1.55}
+.calbox{height:380px;border-radius:16px;background:radial-gradient(circle at center,#fff,#e8eff7);border:1px solid #fff;position:relative;overflow:hidden}
+.calbox:before,.calbox:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #9bb3cd26;border-radius:50%;width:240px;height:240px}
+.calbox:after{width:350px;height:350px}
+.cal-target{position:absolute;width:18px;height:18px;border-radius:50%;background:#5a84b2;border:4px solid white;box-shadow:0 0 0 8px #5a84b228;transform:translate(-50%,-50%);z-index:2}
+.calcenter{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.calcenter b{font:700 13px Manrope}
+.calcenter span{font-size:9px;color:#8e9bab;margin-top:6px}
+.calcontrols{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:9px;color:#909eae}
+.keyboard{border-radius:18px;padding:16px}
+.composer{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;background:#ffffffa8;padding:13px;font:12px "DM Sans";color:var(--ink);resize:vertical}
+.keys{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px}
+.key{min-height:41px;border:1px solid #fff;border-radius:9px;background:linear-gradient(#fff,#eef3f8);box-shadow:0 3px 8px #304a6810;color:#526b88;font:700 10px Manrope;cursor:pointer}
+.key:hover,.key.gazehover{background:#e1ebf7;border-color:#a8c0db}
+.key.space{grid-column:span 4}
+.key.wide{grid-column:span 2}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.setting{padding:17px;border-radius:16px}
+.setting h3{font:700 13px Manrope;margin:8px 0 5px}
+.setting p{font-size:9px;line-height:1.6;color:#8997a8}
+.range{display:flex;align-items:center;gap:12px}
+.range input{width:100%;accent-color:#648ab5}
+.range b{font-size:10px;color:#6685a8;min-width:42px}
+.cursor{position:fixed;z-index:9998;display:none;pointer-events:none;width:24px;height:24px;border:2px solid white;border-radius:50%;box-shadow:0 0 0 2px #416d9b,0 4px 15px #15385b55;transform:translate(-50%,-50%)}
+  .cursor:after{content:"";position:absolute;inset:7px;background:#4a7cae;border-radius:50%}
+.cursor.show{display:block}
+.cursor.click{transform:translate(-50%,-50%) scale(.7);background:#b8945966}
+.gazehover{outline:2px solid #84a9d0!important;outline-offset:2px!important}
+.overlay{position:fixed;inset:0;background:#edf3f8ed;backdrop-filter:blur(18px);z-index:9990;display:none}
+.overlay.show{display:block}
+.target{position:absolute;width:22px;height:22px;border-radius:50%;background:#557fae;border:4px solid white;box-shadow:0 0 0 8px #557fae30;transform:translate(-50%,-50%);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 13px #557fae12}
+}
+.overlaytext{position:absolute;top:16px;left:50%;transform:translateX(-50%);text-align:center;min-width:250px;max-width:min(90vw,520px);padding:10px 16px;border:1px solid #fff;border-radius:14px;background:#ffffffb8;backdrop-filter:blur(15px)}
+.overlaytext b{font:700 14px Manrope}
+.overlaytext p{font-size:10px;color:#8292a5;margin:6px 0}
+.progress{height:5px;background:#dbe4ef;border-radius:6px;overflow:hidden}
+.progress i{display:block;background:linear-gradient(90deg,#5c85b4,#b89459);height:100%;width:0}
+.toast{position:fixed;z-index:10000;bottom:24px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#203852ed;color:white;border-radius:11px;padding:11px 16px;font-size:10px;transition:.2s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{font-size:8px;letter-spacing:1px;color:#9aa7b5;padding:22px 2px 8px;display:flex;justify-content:space-between}
+
+@media(max-width:950px){.app{grid-template-columns:1fr;padding:10px}
+aside{height:auto;min-height:0;position:relative;padding:13px;border-radius:18px}
+.brand{padding:0 4px 12px}
+.navlabel,.sidebottom{display:none}
+.nav{display:flex;overflow:auto}
+.nav button{white-space:nowrap;height:36px}
+.main{padding:0 4px}
+.trackgrid{grid-template-columns:1fr}
+}
+
+@media(max-width:620px){.hero{grid-template-columns:1fr}
+.eyeart{height:180px;grid-row:1}
+.hero h1{font-size:43px}
+.metrics{grid-template-columns:1fr 1fr}
+.cards{grid-template-columns:1fr}
+.settings{grid-template-columns:1fr}
+.keys{grid-template-columns:repeat(5,1fr)}
+.page{margin-top:8px}
+.top{margin-bottom:17px}
+.calbox{height:320px}
+}
+
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="glass"><div class="brand"><div class="mark">A</div><div><b>AARAMBH <em>GAZE</em></b><small>LOOK BEYOND LIMITATIONS</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-view="home"><span>⌂</span>Overview</button><button data-view="tracking"><span>◎</span>Live tracking</button><button data-view="calibration"><span>⌖</span>Calibration</button><button data-view="keyboard"><span>⌨</span>Keyboard</button><button data-view="settings"><span>⚙</span>Settings</button></nav><div class="sidebottom"><b>✧ &nbsp; Privacy by design</b><p>Camera frames are processed locally in your browser. This app does not record or upload your video.</p></div></aside>
-<main class="main"><header class="top"><div class="crumb">AARAMBH / <b id="crumb">OVERVIEW</b></div><div class="pill" id="topstatus">● CAMERA OFFLINE</div></header>
-<section class="view active" id="home"><div class="hero"><div><div class="eyebrow">ACCESSIBILITY · HUMAN-CENTRED TECHNOLOGY</div><h1>Your eyes.<br>Your <em>world.</em></h1><p class="lead">Aarambh Gaze explores a more independent way to interact with a computer — using eye-relative gaze estimation and intentional facial gestures.</p><div class="buttons"><button class="btn primary" id="start-home">◎ &nbsp; Start eye tracking</button><button class="btn secondary" data-go="calibration">Set up calibration ↗</button></div></div><div class="eyeart"><div class="orbit"></div><div class="eyeorb"><div class="iris-art"><div class="pupil"></div><div class="shine"></div></div></div><div class="artlabel">IRIS TRACKING<small>PERSONALISED GAZE</small></div></div></div>
-<div class="metrics"><div class="metric glass"><span>TRACKING</span><b id="mtracking">Standby</b><small id="mtracksub">Camera disconnected</small></div><div class="metric glass"><span>CALIBRATION</span><b id="mcal">Required</b><small>9-point mapping</small></div><div class="metric glass"><span>SESSION</span><b id="mtime">00:00</b><small>Current session</small></div><div class="metric glass"><span>WINK CLICKS</span><b id="mclicks">0</b><small>Intentional right-eye winks</small></div></div>
-<div class="sectiontitle"><div><div class="kicker">THE EXPERIENCE</div><h2>Designed around you.</h2></div></div><div class="cards"><div class="card glass" data-go="tracking"><b>◎ &nbsp; Eye-relative tracking</b><p>Uses iris position relative to each eye's corners and eyelids — not head position — as the cursor signal.</p></div><div class="card glass" data-go="calibration"><b>⌖ &nbsp; Personal calibration</b><p>Maps your eye movements to locations across the browser screen.</p></div><div class="card glass" data-go="keyboard"><b>⌨ &nbsp; Accessible communication</b><p>Compose text with a large on-screen keyboard and gaze-based selection.</p></div></div></section>
-<section class="view" id="tracking"><div class="page"><div class="eyebrow">REAL-TIME COMPUTER VISION</div><h1>Live <em>tracking.</em></h1><p>The pointer signal is based on iris position inside each eye's own coordinate frame. Keep your head comfortably still and move your eyes between targets.</p><div class="buttons"><button class="btn primary" id="camera-toggle">Start camera</button><button class="btn secondary" data-go="calibration">Calibrate ↗</button><button class="btn secondary" id="wink-arm" disabled>Enable wink clicks</button></div></div>
-<div class="trackgrid"><article class="panel glass"><div class="panelhead"><div><div class="tiny">LIVE CAMERA FEED</div><b>Eye landmark visualisation</b></div><span class="pill" id="camstate">OFFLINE</span></div><div class="camera" id="camera"><video id="video" playsinline muted></video><canvas id="overlaycanvas"></canvas><div class="placeholder"><strong>◎ &nbsp; Camera preview</strong><span>Start tracking and allow camera access</span></div></div><div class="camfoot"><span id="cammsg">Camera is not active.</span><span id="fps">0 FPS</span></div></article>
-<article class="panel glass"><div class="panelhead"><div><div class="tiny">TRACKING SIGNALS</div><b>Live diagnostics</b></div><span class="pill" id="facestate">SEARCHING</span></div><div class="stats"><div class="stat"><span>EYE VISIBILITY</span><b id="quality">—</b><small id="qualitysub">Waiting for face</small></div><div class="stat"><span>FRAME RATE</span><b id="fpsvalue">0</b><small>Processed frames / sec</small></div><div class="stat"><span>YOUR RIGHT EYE</span><b id="rstate">—</b><small>Wink input eye</small></div><div class="stat"><span>OTHER EYE</span><b id="lstate">—</b><small>Must remain open</small></div></div><div class="statuslist"><div class="statusrow"><span>Eye-relative horizontal</span><b id="gx">—</b></div><div class="statusrow"><span>Eye-relative vertical</span><b id="gy">—</b></div><div class="statusrow"><span>Gaze mapping</span><b id="mapstate">Not calibrated</b></div><div class="statusrow"><span>Wink click mode</span><b id="winkstate">OFF</b></div></div><div class="hint">Frames are processed in this browser tab. A browser page can click its own controls, but cannot control other desktop apps.</div></article></div></section>
-<section class="view" id="calibration"><div class="page"><div class="eyebrow">PERSONALISED GAZE MAPPING</div><h1>Calibrate your <em>gaze.</em></h1><p>Follow nine targets using your eyes. Keep your head comfortably still so the system learns eye movement rather than head movement.</p><div class="buttons"><button class="btn primary" id="calibrate">Begin 9-point calibration</button><button class="btn secondary" id="resetcal">Reset</button></div></div><div class="trackgrid"><article class="panel glass"><div class="panelhead"><b id="calheading">Personal calibration</b><span class="pill" id="calstate">NOT STARTED</span></div><div class="calbox"><div class="calcenter"><b id="calmessage">Ready when you are</b><span id="calhint">Start the camera before calibrating.</span></div><div class="cal-target" id="smalltarget" style="display:none"></div></div><div class="calcontrols"><span id="calcount">0 of 9 targets captured</span><span>Keep both eyes open</span></div></article><article class="panel glass"><div class="panelhead"><b>For the best result</b></div><div class="hint">Place the camera near eye level. Use even lighting. Keep your face comfortably centred. Follow each target with your eyes, not your head.</div><div class="hint"><b>What is measured?</b><br>Each iris centre is located relative to its eye corners and upper/lower eyelids. Nose, forehead and head-position landmarks are not used to steer the pointer.</div></article></div></section>
-<section class="view" id="keyboard"><div class="page"><div class="eyebrow">COMMUNICATION WITHOUT A PHYSICAL KEYBOARD</div><h1>Words at a <em>glance.</em></h1><p>Look towards a key and activate it with a deliberate right-eye wink after enabling wink clicks. Mouse, touch and physical keyboard also work.</p></div><article class="keyboard glass"><div class="panelhead"><b>Your message</b><button class="btn secondary" id="cleartext">Clear</button></div><textarea class="composer" id="message" rows="3" placeholder="Your message will appear here…"></textarea><div class="keys" id="keys"></div><div class="calcontrols"><span>Gaze + wink, mouse, touch or physical keyboard</span><button class="btn primary" id="speak">Speak message ↗</button></div></article></section>
-<section class="view" id="settings"><div class="page"><div class="eyebrow">PERSONALISE YOUR EXPERIENCE</div><h1>Made for <em>you.</em></h1><p>Fine-tune pointer stability and wink recognition. Changes apply immediately.</p></div><div class="settings"><article class="setting glass"><div class="kicker">GAZE CONTROL</div><h3>Pointer smoothing</h3><p>Higher values make the pointer steadier but add a little delay.</p><div class="range"><input id="smooth" type="range" min="0" max="90" value="58"><b id="smoothval">58%</b></div><h3>Pointer sensitivity</h3><p>Adjust how strongly eye movement changes pointer position.</p><div class="range"><input id="sensitivity" type="range" min="70" max="150" value="100"><b id="sensitivityval">100%</b></div></article><article class="setting glass"><div class="kicker">RIGHT-EYE WINK</div><h3>Wink sensitivity</h3><p>Right eye closes while the other eye remains open. A deliberate closure is required.</p><div class="range"><input id="winkratio" type="range" min="40" max="78" value="62"><b id="winkval">62%</b></div><h3>Visual feedback</h3><label style="font-size:10px"><input id="feedback" type="checkbox" checked> Show a confirmation when a wink is detected</label></article></div><div class="hint" style="margin-top:13px"><b>Important:</b> This single-file GitHub Pages version controls the pointer and clicks only inside its webpage. Full macOS desktop control requires a separately installed native app and accessibility permissions.</div></section>
-<footer><span>© AARAMBH GAZE · FESTIVAL OF HOPE 2026</span><span>BUILT FOR INDEPENDENCE ✦</span></footer></main></div>
-<div class="cursor" id="cursor"></div><div class="overlay" id="caloverlay"><div class="target" id="target"></div><div class="overlaytext"><b id="ovtitle">Look at the target</b><p id="ovsub">Move only your eyes. Keep your head comfortably still.</p><div class="progress"><i id="ovprogress"></i></div></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<aside class="glass">
+<div class="brand">
+<div class="mark">A</div>
+<div>
+<b>AARAMBH <em>GAZE</em>
+</b>
+<small>LOOK BEYOND LIMITATIONS</small>
+</div>
+</div>
+<div class="navlabel">WORKSPACE</div>
+<nav class="nav">
+<button class="active" data-view="home">
+<span>⌂</span>Overview</button>
+<button data-view="tracking">
+<span>◎</span>Live tracking</button>
+<button data-view="calibration">
+<span>⌖</span>Calibration</button>
+<button data-view="keyboard">
+<span>⌨</span>Keyboard</button>
+<button data-view="settings">
+<span>⚙</span>Settings</button>
+</nav>
+<div class="sidebottom">
+<b>✧ &nbsp; Privacy by design</b>
+<p>Camera frames are processed locally in your browser. This app does not record or upload your video.</p>
+</div>
+</aside>
+<main class="main">
+<header class="top">
+<div class="crumb">AARAMBH / <b id="crumb">OVERVIEW</b>
+</div>
+<div class="pill" id="topstatus">● CAMERA OFFLINE</div>
+</header>
+<section class="view active" id="home">
+<div class="hero">
+<div>
+<div class="eyebrow">ACCESSIBILITY · HUMAN-CENTRED TECHNOLOGY</div>
+<h1>Your eyes.<br>Your <em>world.</em>
+</h1>
+<p class="lead">Aarambh Gaze explores a more independent way to interact with a computer — using eye-relative gaze estimation and intentional facial gestures.</p>
+<div class="buttons">
+<button class="btn primary" id="start-home">◎ &nbsp; Start eye tracking</button>
+<button class="btn secondary" data-go="calibration">Set up calibration ↗</button>
+</div>
+</div>
+<div class="eyeart">
+<div class="orbit">
+</div>
+<div class="eyeorb">
+<div class="iris-art">
+<div class="pupil">
+</div>
+<div class="shine">
+</div>
+</div>
+</div>
+<div class="artlabel">IRIS TRACKING<small>PERSONALISED GAZE</small>
+</div>
+</div>
+</div>
+<div class="metrics">
+<div class="metric glass">
+<span>TRACKING</span>
+<b id="mtracking">Standby</b>
+<small id="mtracksub">Camera disconnected</small>
+</div>
+<div class="metric glass">
+<span>CALIBRATION</span>
+<b id="mcal">Required</b>
+<small>25-point iris mapping</small>
+</div>
+<div class="metric glass">
+<span>SESSION</span>
+<b id="mtime">00:00</b>
+<small>Current session</small>
+</div>
+<div class="metric glass">
+<span>WINK CLICKS</span>
+<b id="mclicks">0</b>
+<small>Intentional right-eye winks</small>
+</div>
+</div>
+<div class="sectiontitle">
+<div>
+<div class="kicker">THE EXPERIENCE</div>
+<h2>Designed around you.</h2>
+</div>
+</div>
+<div class="cards">
+<div class="card glass" data-go="tracking">
+<b>◎ &nbsp; Eye-relative tracking</b>
+<p>Uses iris position relative to each eye's corners and eyelids — not head position — as the cursor signal.</p>
+</div>
+<div class="card glass" data-go="calibration">
+<b>⌖ &nbsp; Personal calibration</b>
+<p>Maps your eye movements to locations across the browser screen.</p>
+</div>
+<div class="card glass" data-go="keyboard">
+<b>⌨ &nbsp; Accessible communication</b>
+<p>Compose text with a large on-screen keyboard and gaze-based selection.</p>
+</div>
+</div>
+</section>
+<section class="view" id="tracking">
+<div class="page">
+<div class="eyebrow">REAL-TIME COMPUTER VISION</div>
+<h1>Live <em>tracking.</em>
+</h1>
+<p>The pointer signal is based on iris position inside each eye's own coordinate frame. Keep your head comfortably still and move your eyes between targets.</p>
+<div class="buttons">
+<button class="btn primary" id="camera-toggle">Start camera</button>
+<button class="btn secondary" data-go="calibration">Calibrate ↗</button>
+<button class="btn secondary" id="wink-arm" disabled>Enable wink clicks</button>
+</div>
+</div>
+<div class="trackgrid">
+<article class="panel glass">
+<div class="panelhead">
+<div>
+<div class="tiny">LIVE CAMERA FEED</div>
+<b>Eye landmark visualisation</b>
+</div>
+<span class="pill" id="camstate">OFFLINE</span>
+</div>
+<div class="camera" id="camera">
+<video id="video" playsinline muted>
+</video>
+<canvas id="overlaycanvas">
+</canvas>
+<div class="placeholder">
+<strong>◎ &nbsp; Camera preview</strong>
+<span>Start tracking and allow camera access</span>
+</div>
+</div>
+<div class="camfoot">
+<span id="cammsg">Camera is not active.</span>
+<span id="fps">0 FPS</span>
+</div>
+</article>
+<article class="panel glass">
+<div class="panelhead">
+<div>
+<div class="tiny">TRACKING SIGNALS</div>
+<b>Live diagnostics</b>
+</div>
+<span class="pill" id="facestate">SEARCHING</span>
+</div>
+<div class="stats">
+<div class="stat">
+<span>EYE VISIBILITY</span>
+<b id="quality">—</b>
+<small id="qualitysub">Waiting for face</small>
+</div>
+<div class="stat">
+<span>FRAME RATE</span>
+<b id="fpsvalue">0</b>
+<small>Processed frames / sec</small>
+</div>
+<div class="stat">
+<span>YOUR RIGHT EYE</span>
+<b id="rstate">—</b>
+<small>Wink input eye</small>
+</div>
+<div class="stat">
+<span>OTHER EYE</span>
+<b id="lstate">—</b>
+<small>Must remain open</small>
+</div>
+</div>
+<div class="statuslist">
+<div class="statusrow">
+<span>Eye-relative horizontal</span>
+<b id="gx">—</b>
+</div>
+<div class="statusrow">
+<span>Eye-relative vertical</span>
+<b id="gy">—</b>
+</div>
+<div class="statusrow">
+<span>Gaze mapping</span>
+<b id="mapstate">Not calibrated</b>
+</div>
+<div class="statusrow">
+<span>Wink click mode</span>
+<b id="winkstate">OFF</b>
+</div>
+</div>
+<div class="hint">Frames are processed in this browser tab. A browser page can click its own controls, but cannot control other desktop apps.</div>
+</article>
+</div>
+</section>
+<section class="view" id="calibration">
+<div class="page">
+<div class="eyebrow">PERSONALISED GAZE MAPPING</div>
+<h1>Calibrate your <em>gaze.</em>
+</h1>
+<p>Follow 25 targets using your eyes. Keep your head comfortably still so the system learns eye movement rather than head movement.</p>
+<div class="buttons">
+<button class="btn primary" id="calibrate">Begin 25-point iris calibration</button>
+<button class="btn secondary" id="resetcal">Reset</button>
+</div>
+</div>
+<div class="trackgrid">
+<article class="panel glass">
+<div class="panelhead">
+<b id="calheading">Personal calibration</b>
+<span class="pill" id="calstate">NOT STARTED</span>
+</div>
+<div class="calbox">
+<div class="calcenter">
+<b id="calmessage">Ready when you are</b>
+<span id="calhint">Start the camera before calibrating.</span>
+</div>
+<div class="cal-target" id="smalltarget" style="display:none">
+</div>
+</div>
+<div class="calcontrols">
+<span id="calcount">0 of 25 targets captured</span>
+<span>Hold your gaze while iris samples collect</span>
+</div>
+</article>
+<article class="panel glass">
+<div class="panelhead">
+<b>For the best result</b>
+</div>
+<div class="hint">Place the camera near eye level. Use even lighting. Keep your face comfortably centred. Follow each target with your eyes, not your head.</div>
+<div class="hint">
+<b>What is measured?</b>
+<br>Each iris centre is located relative to its eye corners and upper/lower eyelids. At 25 screen positions, the system gathers multiple frames, rejects unstable samples, and fits a personalised two-dimensional mapping. Nose, forehead and head-position landmarks are not used to steer the pointer.</div>
+<div class="hint">
+<b>After calibration</b>
+<br>Look at a point anywhere inside the webpage. The on-screen pointer follows the fitted iris-to-screen map. If the pointer drifts, repeat calibration with better lighting and a stable camera position.</div>
+</article>
+</div>
+</section>
+<section class="view" id="keyboard">
+<div class="page">
+<div class="eyebrow">COMMUNICATION WITHOUT A PHYSICAL KEYBOARD</div>
+<h1>Words at a <em>glance.</em>
+</h1>
+<p>Look towards a key and activate it with a deliberate right-eye wink after enabling wink clicks. Mouse, touch and physical keyboard also work.</p>
+</div>
+<article class="keyboard glass">
+<div class="panelhead">
+<b>Your message</b>
+<button class="btn secondary" id="cleartext">Clear</button>
+</div>
+<textarea class="composer" id="message" rows="3" placeholder="Your message will appear here…">
+</textarea>
+<div class="keys" id="keys">
+</div>
+<div class="calcontrols">
+<span>Gaze + wink, mouse, touch or physical keyboard</span>
+<button class="btn primary" id="speak">Speak message ↗</button>
+</div>
+</article>
+</section>
+<section class="view" id="settings">
+<div class="page">
+<div class="eyebrow">PERSONALISE YOUR EXPERIENCE</div>
+<h1>Made for <em>you.</em>
+</h1>
+<p>Fine-tune pointer stability and wink recognition. Changes apply immediately.</p>
+</div>
+<div class="settings">
+<article class="setting glass">
+<div class="kicker">GAZE CONTROL</div>
+<h3>Pointer smoothing</h3>
+<p>Higher values make the pointer steadier but add a little delay.</p>
+<div class="range">
+<input id="smooth" type="range" min="0" max="90" value="58">
+<b id="smoothval">58%</b>
+</div>
+<h3>Pointer sensitivity</h3>
+<p>Adjust how strongly eye movement changes pointer position.</p>
+<div class="range">
+<input id="sensitivity" type="range" min="70" max="150" value="100">
+<b id="sensitivityval">100%</b>
+</div>
+</article>
+<article class="setting glass">
+<div class="kicker">RIGHT-EYE WINK</div>
+<h3>Wink sensitivity</h3>
+<p>Right eye closes while the other eye remains open. A deliberate closure is required.</p>
+<div class="range">
+<input id="winkratio" type="range" min="40" max="78" value="62">
+<b id="winkval">62%</b>
+</div>
+<h3>Visual feedback</h3>
+<label style="font-size:10px">
+<input id="feedback" type="checkbox" checked> Show a confirmation when a wink is detected</label>
+</article>
+</div>
+<div class="hint" style="margin-top:13px">
+<b>Important:</b> This single-file GitHub Pages version controls the pointer and clicks only inside its webpage. Full macOS desktop control requires a separately installed native app and accessibility permissions.</div>
+</section>
+<footer>
+<span>© AARAMBH GAZE · FESTIVAL OF HOPE 2026</span>
+<span>BUILT FOR INDEPENDENCE ✦</span>
+</footer>
+</main>
+</div>
+<div class="cursor" id="cursor">
+</div>
+<div class="overlay" id="caloverlay">
+<div class="target" id="target">
+</div>
+<div class="overlaytext">
+<b id="ovtitle">Look at the target</b>
+<p id="ovsub">Move only your eyes. Keep your head comfortably still.</p>
+<div class="progress">
+<i id="ovprogress">
+</i>
+</div>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite">
+</div>
 <script type="module">
 import {FaceLandmarker,FilesetResolver} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
-const $=id=>document.getElementById(id),S={task:null,stream:null,running:false,raf:0,lastTime:-1,features:null,data:null,model:null,calibrated:false,smooth:null,frameCount:0,fpsAt:0,started:0,timer:0,clicks:0,armed:false,winkAt:0,winkStart:0,winkLatch:false,lastWink:0,baseR:.27,baseL:.27,settings:{smooth:.58,sensitivity:1,ratio:.62,feedback:true},calibrating:false,hover:null};
+const $=id=>document.getElementById(id),S={task:null,stream:null,running:false,raf:0,lastTime:-1,features:null,data:null,model:null,calibrated:false,smooth:null,frameCount:0,fpsAt:0,started:0,timer:0,clicks:0,armed:false,winkAt:0,winkStart:0,winkLatch:false,lastWink:0,baseR:.27,baseL:.27,settings:{smooth:.58,sensitivity:1,ratio:.62,feedback:true},calibrating:false,hover:null,calError:null,calibrationCount:0};
 // Subject's right iris is landmark 473; its eye contour is 263/362. Left iris is 468 with contour 33/133.
 const LEFT={a:33,b:133,top:[159,158],bottom:[145,153],iris:468,upper:[159,158],lower:[145,153]},RIGHT={a:263,b:362,top:[386,385],bottom:[374,380],iris:473,upper:[386,385],lower:[374,380]};
-const POINTS=[[.08,.10],[.5,.10],[.92,.10],[.08,.5],[.5,.5],[.92,.5],[.08,.9],[.5,.9],[.92,.9]];
+const GRID_X=[.07,.285,.5,.715,.93],GRID_Y=[.12,.31,.5,.69,.88];
+const POINTS=GRID_Y.flatMap((y,row)=>(row%2?[...GRID_X].reverse():GRID_X).map(x=>[x,y]));
 function note(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(note.t);note.t=setTimeout(()=>e.classList.remove('show'),2800)}
 function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));$('crumb').textContent=v.toUpperCase()}
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.view));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$('start-home').onclick=()=>{go('tracking');start()};$('camera-toggle').onclick=()=>S.running?stop():start();$('calibrate').onclick=calibrate;$('resetcal').onclick=()=>{S.calibrated=false;S.model=null;S.smooth=null;S.armed=false;$('mcal').textContent='Required';$('mapstate').textContent='Not calibrated';$('calstate').textContent='NOT STARTED';$('calcount').textContent='0 of 9 targets captured';$('wink-arm').disabled=true;$('wink-arm').textContent='Enable wink clicks';$('winkstate').textContent='OFF';note('Calibration reset.')};
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.view));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$('start-home').onclick=()=>{go('tracking');start()};$('camera-toggle').onclick=()=>S.running?stop():start();$('calibrate').onclick=calibrate;$('resetcal').onclick=()=>{try{localStorage.removeItem('aarambh-gaze-calibration-v2')}catch(e){}S.calibrated=false;S.model=null;S.smooth=null;S.armed=false;$('mcal').textContent='Required';$('mapstate').textContent='Not calibrated';$('calstate').textContent='NOT STARTED';$('calcount').textContent='0 of 25 targets captured';$('wink-arm').disabled=true;$('wink-arm').textContent='Enable wink clicks';$('winkstate').textContent='OFF';note('Calibration reset.')};
 $('wink-arm').onclick=()=>{if(!S.calibrated)return note('Complete calibration first.');S.armed=!S.armed;$('wink-arm').textContent=S.armed?'Disable wink clicks':'Enable wink clicks';$('wink-arm').classList.toggle('primary',S.armed);$('wink-arm').classList.toggle('secondary',!S.armed);$('winkstate').textContent=S.armed?'ARMED':'OFF';note(S.armed?'Right-eye wink clicks armed for this webpage.':'Wink clicks disabled.')};
 function avg(p){return{x:p.reduce((s,v)=>s+v.x,0)/p.length,y:p.reduce((s,v)=>s+v.y,0)/p.length}}function sub(a,b){return{x:a.x-b.x,y:a.y-b.y}}function dot(a,b){return a.x*b.x+a.y*b.y}function size(v){return Math.hypot(v.x,v.y)}function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function feature(lm,e){const a=lm[e.a],b=lm[e.b],iris=lm[e.iris],top=avg(e.top.map(i=>lm[i])),bottom=avg(e.bottom.map(i=>lm[i])),axis=sub(b,a),w=size(axis),lid=sub(bottom,top),h=size(lid);if(w<1e-5||h<1e-5)return null;const u={x:axis.x/w,y:axis.y/w},v={x:lid.x/h,y:lid.y/h},center={x:(top.x+bottom.x)/2,y:(top.y+bottom.y)/2};return{x:dot(sub(iris,a),u)/w,y:dot(sub(iris,center),v)/h,a,b,top,bottom,iris,w,h}}
@@ -44,22 +505,33 @@ async function load(){if(S.task)return;note('Loading MediaPipe eye-tracking mode
 async function start(){if(S.running)return;if(!navigator.mediaDevices?.getUserMedia)return note('Camera access needs HTTPS or localhost. Open the GitHub Pages website.');$('camera-toggle').disabled=true;$('camera-toggle').textContent='Starting…';try{await load();const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30,max:30}}});S.stream=stream;const v=$('video');v.srcObject=stream;await new Promise((res,rej)=>{if(v.readyState>=2)return res();const t=setTimeout(()=>rej(Error('Camera did not start. Check browser permission.')),10000);v.addEventListener('loadeddata',()=>{clearTimeout(t);res()},{once:true})});await v.play();$('camera').classList.add('hasvideo');v.classList.add('ready');$('overlaycanvas').width=v.videoWidth;$('overlaycanvas').height=v.videoHeight;S.running=true;S.started=Date.now();S.frameCount=0;S.fpsAt=performance.now();S.lastTime=-1;$('camera-toggle').disabled=false;$('camera-toggle').textContent='Stop camera';$('camstate').textContent='LIVE';$('camstate').classList.add('live');$('topstatus').textContent='● CAMERA LIVE';$('topstatus').classList.add('live');$('mtracking').textContent='Active';$('mtracksub').textContent='Iris landmarks processing locally';S.timer=setInterval(updateTime,1000);S.raf=requestAnimationFrame(frame);note('Camera connected. Keep both eyes visible.')}catch(e){console.error(e);if(S.stream)S.stream.getTracks().forEach(t=>t.stop());S.stream=null;$('camera-toggle').disabled=false;$('camera-toggle').textContent='Start camera';$('cammsg').textContent=e.message;note(e.name==='NotAllowedError'?'Camera permission denied. Allow camera access in browser settings.':e.message||'Could not start camera.')}}
 function stop(){S.running=false;cancelAnimationFrame(S.raf);if(S.stream)S.stream.getTracks().forEach(t=>t.stop());S.stream=null;$('video').srcObject=null;$('video').classList.remove('ready');$('camera').classList.remove('hasvideo');const c=$('overlaycanvas');c.getContext('2d').clearRect(0,0,c.width,c.height);clearInterval(S.timer);$('camera-toggle').textContent='Start camera';$('camstate').textContent='OFFLINE';$('camstate').classList.remove('live');$('topstatus').textContent='● CAMERA OFFLINE';$('topstatus').classList.remove('live');$('mtracking').textContent='Standby';$('mtracksub').textContent='Camera disconnected';$('cursor').classList.remove('show');S.armed=false;$('wink-arm').disabled=!S.calibrated;$('wink-arm').textContent='Enable wink clicks';$('wink-arm').classList.remove('primary');$('wink-arm').classList.add('secondary');$('winkstate').textContent='OFF';note('Eye tracking stopped.')}
 function draw(d){const c=$('overlaycanvas'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);for(const e of [d.l,d.r]){const p=q=>({x:q.x*c.width,y:q.y*c.height}),a=p(e.a),b=p(e.b),t=p(e.top),z=p(e.bottom),i=p(e.iris);x.strokeStyle='#d8eaffcc';x.lineWidth=2;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(t.x,t.y);x.lineTo(b.x,b.y);x.lineTo(z.x,z.y);x.closePath();x.stroke();x.beginPath();x.arc(i.x,i.y,Math.max(6,c.width*.008),0,7);x.strokeStyle='#acd2fa';x.stroke();x.beginPath();x.arc(i.x,i.y,Math.max(2,c.width*.003),0,7);x.fillStyle='white';x.fill()}}
-function lost(){S.features=null;S.data=null;$('facestate').textContent='FACE NOT FOUND';$('quality').textContent='—';$('rstate').textContent='—';$('lstate').textContent='—';$('cursor').classList.remove('show');const c=$('overlaycanvas');c.getContext('2d').clearRect(0,0,c.width,c.height)}
-function frame(now){if(!S.running)return;const v=$('video');if(v.readyState>=2&&v.currentTime!==S.lastTime){S.lastTime=v.currentTime;try{const result=S.task.detectForVideo(v,now),lm=result.faceLandmarks?.[0];if(lm){const d=read(lm);if(d){S.data=d;S.features=d.features;draw(d);updateUI(d);baselines(d);wink(d,now);if(S.calibrated&&!S.calibrating&&d.earR>S.baseR*.70&&d.earL>S.baseL*.70)move(d.features)}else lost()}else lost()}catch(e){console.warn(e)}}S.frameCount++;if(now-S.fpsAt>=1000){const fps=Math.round(S.frameCount*1000/(now-S.fpsAt));S.frameCount=0;S.fpsAt=now;$('fps').textContent=fps+' FPS';$('fpsvalue').textContent=fps}S.raf=requestAnimationFrame(frame)}
+  function lost(){S.features=null;S.data=null;$('facestate').textContent='FACE NOT FOUND';$('quality').textContent='—';$('rstate').textContent='—';$('lstate').textContent='—';$('cursor').classList.remove('show');const c=$('overlaycanvas');c.getContext('2d').clearRect(0,0,c.width,c.height)}
+function frame(now){if(!S.running)return;const v=$('video');if(v.readyState>=2&&v.currentTime!==S.lastTime){S.lastTime=v.currentTime;try{const result=S.task.detectForVideo(v,now),lm=result.faceLandmarks?.[0];if(lm){const d=read(lm);if(d){S.data=d;S.features=d.features;draw(d);updateUI(d);baselines(d);wink(d,now);if(S.calibrated&&!S.calibrating&&d.visibility>.30&&d.earR>S.baseR*.70&&d.earL>S.baseL*.70)move(d.features)}else lost()}else lost()}catch(e){console.warn(e)}}S.frameCount++;if(now-S.fpsAt>=1000){const fps=Math.round(S.frameCount*1000/(now-S.fpsAt));S.frameCount=0;S.fpsAt=now;$('fps').textContent=fps+' FPS';$('fpsvalue').textContent=fps}S.raf=requestAnimationFrame(frame)}
 function updateUI(d){$('facestate').textContent='FACE TRACKED';$('quality').textContent=Math.round(d.visibility*100)+'%';$('qualitysub').textContent=d.visibility>.6?'Both eyes visible':'Adjust camera position';$('rstate').textContent=d.earR<S.baseR*.65?'CLOSED':'OPEN';$('lstate').textContent=d.earL<S.baseL*.65?'CLOSED':'OPEN';$('gx').textContent=`L ${d.features[0].toFixed(3)} · R ${d.features[2].toFixed(3)}`;$('gy').textContent=`L ${d.features[1].toFixed(3)} · R ${d.features[3].toFixed(3)}`;$('mapstate').textContent=S.calibrated?'Calibrated':'Not calibrated';$('cammsg').textContent='Iris landmarks detected locally.'}
 function baselines(d){if(d.earL>S.baseL*.83&&d.earL<.48)S.baseL=S.baseL*.985+d.earL*.015;if(d.earR>S.baseR*.83&&d.earR<.48)S.baseR=S.baseR*.985+d.earR*.015}
 function wink(d,now){const closed=d.earR<S.baseR*S.settings.ratio,otherOpen=d.earL>S.baseL*.76;if(closed&&otherOpen){if(!S.winkStart)S.winkStart=now;if(!S.winkLatch&&now-S.winkStart>120&&now-S.lastWink>900){S.winkLatch=true;S.lastWink=now;if(S.settings.feedback)note(S.armed?'Right-eye wink · click':'Right-eye wink detected');if(S.armed&&S.calibrated)clickAtGaze()}}else{S.winkStart=0;if(d.earR>S.baseR*.83)S.winkLatch=false}}
 function clickAtGaze(){if(!S.smooth)return;const el=document.elementFromPoint(S.smooth.x*innerWidth,S.smooth.y*innerHeight)?.closest('button,a,input,textarea,select,label,[role="button"]');if(!el||el.disabled||el.getAttribute('aria-disabled')==='true')return;$('cursor').classList.add('click');setTimeout(()=>$('cursor').classList.remove('click'),160);if(/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))el.focus();el.click();S.clicks++;$('mclicks').textContent=S.clicks}
-function move(f){const p=predict(f);if(!p)return;const sens=S.settings.sensitivity,raw={x:Math.max(.015,Math.min(.985,.5+(p.x-.5)*sens)),y:Math.max(.015,Math.min(.985,.5+(p.y-.5)*sens))};if(!S.smooth)S.smooth={...raw};const a=Math.max(.06,1-S.settings.smooth*.91);S.smooth.x+=(raw.x-S.smooth.x)*a;S.smooth.y+=(raw.y-S.smooth.y)*a;const c=$('cursor');c.style.left=S.smooth.x*innerWidth+'px';c.style.top=S.smooth.y*innerHeight+'px';c.classList.add('show');const hover=document.elementFromPoint(S.smooth.x*innerWidth,S.smooth.y*innerHeight)?.closest('button,a,input,textarea,select,label,[role="button"]');if(S.hover&&S.hover!==hover)S.hover.classList.remove('gazehover');if(hover)hover.classList.add('gazehover');S.hover=hover||null}
-function predict(f){if(!S.model)return null;const v=[1,...f];return{x:v.reduce((s,n,i)=>s+n*S.model.x[i],0),y:v.reduce((s,n,i)=>s+n*S.model.y[i],0)}}
-function solve(a,b){const n=b.length,m=a.map((r,i)=>[...r,b[i]]);for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(m[r][c])>Math.abs(m[p][c]))p=r;if(Math.abs(m[p][c])<1e-12)throw Error('Calibration samples were unstable. Try again.');[m[c],m[p]]=[m[p],m[c]];const d=m[c][c];for(let j=c;j<=n;j++)m[c][j]/=d;for(let r=0;r<n;r++)if(r!==c){const f=m[r][c];for(let j=c;j<=n;j++)m[r][j]-=f*m[c][j]}}return m.map(r=>r[n])}
-function fit(samples){const n=5,A=Array.from({length:n},()=>Array(n).fill(0)),bx=Array(n).fill(0),by=Array(n).fill(0);for(const s of samples){const r=[1,...s.f];for(let i=0;i<n;i++){bx[i]+=r[i]*s.t[0];by[i]+=r[i]*s.t[1];for(let j=0;j<n;j++)A[i][j]+=r[i]*r[j]}}for(let i=1;i<n;i++)A[i][i]+=.002;const x=solve(A,bx),y=solve(A,by);return{x,y}}
-const wait=ms=>new Promise(r=>setTimeout(r,ms));async function collect(){const end=performance.now()+650,rows=[];while(performance.now()<end){if(!S.running)throw Error('Camera stopped during calibration.');if(S.features&&S.data&&S.data.earR>S.baseR*.72&&S.data.earL>S.baseL*.72)rows.push([...S.features]);await wait(35)}if(rows.length<7)throw Error('Both eyes were not tracked steadily. Improve lighting and try again.');return[0,1,2,3].map(i=>{const a=rows.map(r=>r[i]).sort((x,y)=>x-y),m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2})}
-async function calibrate(){if(!S.running){go('tracking');return note('Start the camera before calibration.')}if(S.calibrating)return;S.calibrating=true;S.calibrated=false;S.model=null;S.smooth=null;S.armed=false;$('wink-arm').disabled=true;$('winkstate').textContent='OFF';const overlay=$('caloverlay'),target=$('target');overlay.classList.add('show');$('calstate').textContent='IN PROGRESS';$('calmessage').textContent='Follow the targets';const samples=[];try{for(let i=0;i<POINTS.length;i++){const [x,y]=POINTS[i];target.style.left=x*100+'%';target.style.top=y*100+'%';$('ovtitle').textContent=`Target ${i+1} of 9`;$('ovsub').textContent='Look at the target using your eyes. Keep your head still.';$('ovprogress').style.width=i/9*100+'%';$('calheading').textContent=`Capturing target ${i+1} of 9`;$('calcount').textContent=`${i} of 9 targets captured`;await wait(500);samples.push({f:await collect(),t:[x,y]});$('ovprogress').style.width=(i+1)/9*100+'%';$('calcount').textContent=`${i+1} of 9 targets captured`}S.model=fit(samples);S.calibrated=true;S.smooth=null;$('mcal').textContent='Ready';$('mapstate').textContent='Calibrated';$('calstate').textContent='COMPLETE';$('calheading').textContent='Calibration complete';$('calmessage').textContent='Your eye map is ready';$('calhint').textContent='Move your eyes to move the pointer.';$('wink-arm').disabled=false;await wait(650);note('Calibration complete. Test the pointer slowly.');go('tracking')}catch(e){console.error(e);$('calstate').textContent='RETRY';$('calheading').textContent='Calibration needs another try';$('calmessage').textContent='Please retry';$('calhint').textContent=e.message;$('calcount').textContent='Calibration not completed';note(e.message)}finally{overlay.classList.remove('show');S.calibrating=false}}
+// A second-order 2D polynomial maps the four iris-in-eye coordinates to screen X/Y.
+// Inputs are standardised before fitting, so the regression is numerically more stable.
+function polynomial(f,mean,std){const z=f.map((v,i)=>Math.max(-3,Math.min(3,(v-mean[i])/std[i]))),[a,b,c,d]=z;return[1,a,b,c,d,a*a,b*b,c*c,d*d,a*b,a*c,a*d,b*c,b*d,c*d]}
+function move(f){const p=predict(f);if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))return;const sens=S.settings.sensitivity,raw={x:Math.max(.005,Math.min(.995,.5+(p.x-.5)*sens)),y:Math.max(.005,Math.min(.995,.5+(p.y-.5)*sens))};if(!S.smooth)S.smooth={...raw};const alpha=Math.max(.10,1-S.settings.smooth*.90);S.smooth.x+=(raw.x-S.smooth.x)*alpha;S.smooth.y+=(raw.y-S.smooth.y)*alpha;const c=$('cursor');c.style.left=S.smooth.x*innerWidth+'px';c.style.top=S.smooth.y*innerHeight+'px';c.classList.add('show');const hover=document.elementFromPoint(S.smooth.x*innerWidth,S.smooth.y*innerHeight)?.closest('button,a,input,textarea,select,label,[role="button"]');if(S.hover&&S.hover!==hover)S.hover.classList.remove('gazehover');if(hover)hover.classList.add('gazehover');S.hover=hover||null}
+function predict(f){if(!S.model)return null;const v=polynomial(f,S.model.mean,S.model.std);return{x:v.reduce((s,n,i)=>s+n*S.model.x[i],0),y:v.reduce((s,n,i)=>s+n*S.model.y[i],0)}}
+function solve(a,b){const n=b.length,m=a.map((r,i)=>[...r,b[i]]);for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(m[r][c])>Math.abs(m[p][c]))p=r;if(Math.abs(m[p][c])<1e-11)throw Error('The iris samples were too similar to build a stable map. Improve lighting and recalibrate.');[m[c],m[p]]=[m[p],m[c]];const d=m[c][c];for(let j=c;j<=n;j++)m[c][j]/=d;for(let r=0;r<n;r++)if(r!==c){const f=m[r][c];for(let j=c;j<=n;j++)m[r][j]-=f*m[c][j]}}return m.map(r=>r[n])}
+function fit(samples){const dim=15,mean=Array(4).fill(0),std=Array(4).fill(0);for(const s of samples)for(let j=0;j<4;j++)mean[j]+=s.f[j]/samples.length;for(const s of samples)for(let j=0;j<4;j++)std[j]+=(s.f[j]-mean[j])**2/samples.length;for(let j=0;j<4;j++)std[j]=Math.max(.025,Math.sqrt(std[j]));const A=Array.from({length:dim},()=>Array(dim).fill(0)),bx=Array(dim).fill(0),by=Array(dim).fill(0);for(const s of samples){const r=polynomial(s.f,mean,std);for(let i=0;i<dim;i++){bx[i]+=r[i]*s.t[0];by[i]+=r[i]*s.t[1];for(let j=0;j<dim;j++)A[i][j]+=r[i]*r[j]}}for(let i=1;i<dim;i++)A[i][i]+=.035;const model={x:solve(A,bx),y:solve(A,by),mean,std};return model}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function median(values){const a=[...values].sort((x,y)=>x-y),m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
+async function collectTarget(){await wait(320);const end=performance.now()+1050,rows=[];while(performance.now()<end){if(!S.running)throw Error('Camera stopped during calibration.');const d=S.data;if(d&&d.visibility>.30&&d.earR>S.baseR*.72&&d.earL>S.baseL*.72&&S.features)rows.push([...S.features]);$('ovsub').textContent=`Capturing iris samples · ${rows.length} stable frames`;await wait(32)}if(rows.length<10)throw Error('Not enough stable iris frames. Look at the target, improve lighting and keep both eyes visible.');const center=[0,1,2,3].map(j=>median(rows.map(r=>r[j]))),mad=center.map((m,j)=>Math.max(.008,median(rows.map(r=>Math.abs(r[j]-m))))),ranked=rows.map(f=>({f,score:Math.sqrt(f.reduce((v,x,j)=>v+((x-center[j])/(mad[j]*1.4826))**2,0))})).sort((a,b)=>a.score-b.score),kept=ranked.slice(0,Math.max(10,Math.floor(rows.length*.78)));return{center,rows:kept.map(q=>q.f),count:rows.length}}
+function calibrationResidual(model,centers){let sum=0;for(const s of centers){const p=predictWith(model,s.f),dx=(p.x-s.t[0])*innerWidth,dy=(p.y-s.t[1])*innerHeight;sum+=Math.hypot(dx,dy)/Math.hypot(innerWidth,innerHeight)}return sum/centers.length*100}
+function predictWith(model,f){const v=polynomial(f,model.mean,model.std);return{x:v.reduce((s,n,i)=>s+n*model.x[i],0),y:v.reduce((s,n,i)=>s+n*model.y[i],0)}}
+  async function calibrate(){if(!S.running){go('tracking');return note('Start the camera before calibration.')}if(S.calibrating)return;S.calibrating=true;S.calibrated=false;S.model=null;S.smooth=null;S.armed=false;$('wink-arm').disabled=true;$('winkstate').textContent='OFF';const overlay=$('caloverlay'),target=$('target');overlay.classList.add('show');$('calstate').textContent='IN PROGRESS';$('calmessage').textContent='Follow the 25 targets';$('calhint').textContent='Each target collects many iris frames from both eyes.';const samples=[],centers=[];try{for(let i=0;i<POINTS.length;i++){const [x,y]=POINTS[i];target.style.left=x*100+'%';target.style.top=y*100+'%';$('ovtitle').textContent=`Target ${i+1} of ${POINTS.length}`;$('ovsub').textContent='Look at the target using your eyes. Keep your head comfortably still.';$('ovprogress').style.width=i/POINTS.length*100+'%';$('calheading').textContent=`Learning iris position · ${i+1}/${POINTS.length}`;$('calcount').textContent=`${i} of ${POINTS.length} targets captured`;const batch=await collectTarget();centers.push({f:batch.center,t:[x,y]});for(const f of batch.rows)samples.push({f,t:[x,y]});$('ovprogress').style.width=(i+1)/POINTS.length*100+'%';$('calcount').textContent=`${i+1} of ${POINTS.length} targets · ${samples.length} iris frames used`}
+S.model=fit(samples);S.calError=calibrationResidual(S.model,centers);S.calibrationCount=samples.length;S.calibrated=true;S.smooth=null;S.armed=false;try{localStorage.setItem('aarambh-gaze-calibration-v2',JSON.stringify({version:2,model:S.model,calError:S.calError,calibrationCount:S.calibrationCount}))}catch(e){console.warn('Could not save calibration locally',e)}$('mcal').textContent='Ready';$('mapstate').textContent=`Ready · ${S.calError.toFixed(1)}% fit residual`;$('calstate').textContent='COMPLETE';$('calheading').textContent='Your personal iris map is ready';$('calmessage').textContent='Calibration complete';$('calhint').textContent=`Used ${samples.length} stable iris frames across 25 screen positions. Average fitted residual: ${S.calError.toFixed(1)}% of screen diagonal. This is a training fit, not a guaranteed accuracy measurement.`;$('wink-arm').disabled=false;await wait(900);note('Iris calibration complete. Move only your eyes and watch the cursor.');go('tracking')}
+catch(e){console.error(e);$('calstate').textContent='RETRY';$('calheading').textContent='Calibration needs another try';$('calmessage').textContent='Please retry';$('calhint').textContent=e.message;$('calcount').textContent='Calibration not completed';note(e.message)}finally{overlay.classList.remove('show');S.calibrating=false}}
 function updateTime(){if(!S.started)return;const n=Math.floor((Date.now()-S.started)/1000);$('mtime').textContent=String(n/60|0).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 const ROWS=[['Q','W','E','R','T','Y','U','I','O','P'],['A','S','D','F','G','H','J','K','L','⌫'],['Z','X','C','V','B','N','M',',','.','↵'],['SPACE','CLEAR']];function addKey(k){const t=$('message'),a=t.selectionStart??t.value.length,b=t.selectionEnd??t.value.length;if(k==='CLEAR'){t.value='';return}if(k==='⌫'){t.value=t.value.slice(0,Math.max(0,a-1))+t.value.slice(b);t.setSelectionRange(Math.max(0,a-1),Math.max(0,a-1))}else{const v=k==='SPACE'?' ':k==='↵'?'\n':k;t.value=t.value.slice(0,a)+v+t.value.slice(b);t.setSelectionRange(a+v.length,a+v.length)}t.focus()}
 for(const row of ROWS)for(const k of row){const b=document.createElement('button');b.className='key'+(k==='SPACE'?' space':'')+(['⌫','↵','CLEAR'].includes(k)?' wide':'');b.textContent=k;b.type='button';b.onclick=()=>addKey(k);$('keys').append(b)}
 $('cleartext').onclick=()=>$('message').value='';$('speak').onclick=()=>{const t=$('message').value.trim();if(!t)return note('Write a message first.');if(!('speechSynthesis'in window))return note('Text-to-speech unavailable.');speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))};
 $('smooth').oninput=e=>{S.settings.smooth=e.target.value/100;$('smoothval').textContent=e.target.value+'%'};$('sensitivity').oninput=e=>{S.settings.sensitivity=e.target.value/100;$('sensitivityval').textContent=e.target.value+'%'};$('winkratio').oninput=e=>{S.settings.ratio=e.target.value/100;$('winkval').textContent=e.target.value+'%'};$('feedback').onchange=e=>S.settings.feedback=e.target.checked;
+// Restore the user's calibration locally on this browser/device. No camera frames are stored.
+try{const saved=JSON.parse(localStorage.getItem('aarambh-gaze-calibration-v2')||'null');if(saved?.version===2&&saved.model?.x?.length===15&&saved.model?.y?.length===15&&saved.model?.mean?.length===4&&saved.model?.std?.length===4){S.model=saved.model;S.calibrated=true;S.calError=Number(saved.calError)||null;S.calibrationCount=Number(saved.calibrationCount)||0;$('mcal').textContent='Saved';$('mapstate').textContent='Saved calibration';$('calstate').textContent='SAVED';$('calhint').textContent='A previous iris calibration is saved in this browser. Recalibrate if your camera position or lighting has changed.';$('wink-arm').disabled=false;}}catch(e){console.warn('Saved calibration could not be restored',e)}
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.armed){S.armed=false;$('wink-arm').textContent='Enable wink clicks';$('wink-arm').classList.remove('primary');$('wink-arm').classList.add('secondary');$('winkstate').textContent='OFF';note('Wink clicks disabled.')}});window.addEventListener('resize',()=>S.smooth=null);window.addEventListener('beforeunload',()=>S.stream?.getTracks().forEach(t=>t.stop()));
 </script></body></html>
