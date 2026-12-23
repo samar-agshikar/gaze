@@ -1,0 +1,15 @@
+# macOS / editor files
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Node tooling, if added later
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
