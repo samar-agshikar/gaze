@@ -1,0 +1,2001 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#edf4f8">
+<meta name="description" content="Aarambh Gaze is an accessibility-focused browser prototype for webcam-based gaze interaction and assistive communication.">
+<title>Aarambh Gaze — Look beyond limitations</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxMjNCNTkiLz48cGF0aCBkPSJNMTAgMzNjNi05IDEzLTE0IDIyLTE0czE2IDUgMjIgMTRjLTYgOS0xMyAxNC0yMiAxNFMxNiA0MiAxMCAzM1oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0YyRjhGQSIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMyIgcj0iOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjBCMzREIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMzIiByPSIzIiBmaWxsPSIjRjJGOEZBIi8+PC9zdmc+">
+<style>
+/* Aarambh Gaze — editorial interface system */
+:root {
+  color-scheme: light;
+  --paper: #f5f4ef;
+  --surface: #fffefa;
+  --surface-soft: #efeee8;
+  --ink: #192a3b;
+  --ink-soft: #40546a;
+  --muted: #788492;
+  --line: #deded7;
+  --line-strong: #c9c9c0;
+  --navy: #173653;
+  --blue: #537c9e;
+  --blue-soft: #e8eff3;
+  --gold: #a58a5b;
+  --green: #3d785d;
+  --shadow: 0 14px 34px rgba(26, 43, 57, .055);
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--paper); }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid #6d9fc0; outline-offset: 3px; }
+button:disabled { opacity: .48; cursor: not-allowed; }
+.app { width: min(1480px, 100%); min-height: 100vh; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 34px; }
+.sidebar { position: sticky; top: 24px; align-self: start; height: calc(100vh - 48px); min-height: 580px; padding: 20px 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 5px; display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 12px; padding: 3px 8px 34px; color: inherit; text-decoration: none; }
+.brand img { width: 42px; height: 42px; flex: 0 0 auto; }
+.brandname { font-size: 12px; letter-spacing: 1.45px; font-weight: 800; }
+.brandname em { font-style: normal; color: var(--blue); }
+.brandtag { display: block; margin-top: 5px; color: var(--muted); font-size: 8px; letter-spacing: 1.35px; }
+.navlabel, .eyebrow, .kicker, .tiny { font-size: 9px; font-weight: 750; letter-spacing: 1.45px; color: var(--muted); }
+.navlabel { padding: 0 11px 12px; }
+.nav { display: grid; gap: 4px; }
+.nav button { height: 43px; border: 0; border-radius: 4px; background: transparent; color: #657383; padding: 0 11px; display: flex; gap: 10px; align-items: center; text-align: left; font-size: 12px; font-weight: 600; transition: background .16s, color .16s; }
+.nav button span { width: 21px; display: inline-grid; place-items: center; color: #8a969f; font-size: 15px; }
+.nav button:hover, .nav button.active { background: var(--blue-soft); color: var(--navy); }
+.nav button.active span { color: var(--blue); }
+.sidefoot { margin-top: auto; padding: 15px 11px 4px; border-top: 1px solid var(--line); }
+.privacyicon { color: var(--gold); font-size: 18px; }
+.sidefoot b { display: block; font-size: 11px; margin: 7px 0 5px; }
+.sidefoot p { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.7; }
+main { min-width: 0; padding: 0 3px; }
+.topbar { height: 55px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
+.crumb { color: #8a938f; font-size: 9px; letter-spacing: 1.55px; }
+.crumb b { color: var(--ink-soft); font-weight: 700; }
+.statuspill { display: inline-flex; align-items: center; gap: 8px; min-height: 29px; border: 1px solid var(--line); border-radius: 99px; padding: 0 11px; background: var(--surface); color: var(--muted); font-size: 9px; letter-spacing: .65px; white-space: nowrap; }
+.statusdot { width: 6px; height: 6px; border-radius: 50%; background: #b5b9b5; }
+.statuspill.live .statusdot { background: var(--green); box-shadow: 0 0 0 3px rgba(61,120,93,.12); }
+.view { display: none; animation: enter .22s ease-out; }
+.view.active { display: block; }
+@keyframes enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.eyebrow { display: flex; align-items: center; gap: 9px; color: var(--gold); }
+.eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--gold); }
+.hero { min-height: 330px; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 22px; padding: 13px 2.5% 27px; border-bottom: 1px solid var(--line); }
+.hero h1 { max-width: 700px; margin: 19px 0 15px; font-size: clamp(47px, 5.4vw, 76px); line-height: .98; letter-spacing: -4.5px; font-weight: 650; }
+.hero h1 em, .page h1 em { color: var(--blue); font-style: normal; }
+.lead { max-width: 475px; color: var(--muted); font-size: 13px; line-height: 1.85; }
+.actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 23px; }
+.btn { min-height: 43px; padding: 0 17px; border: 1px solid transparent; border-radius: 4px; font-size: 11px; font-weight: 700; transition: background .16s, color .16s, border-color .16s, transform .16s; }
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn.primary { background: var(--navy); color: white; }
+.btn.primary:hover:not(:disabled) { background: #244c6d; }
+.btn.secondary { background: var(--surface); color: var(--ink-soft); border-color: var(--line-strong); }
+.btn.secondary:hover:not(:disabled) { background: var(--blue-soft); border-color: #b7c7d2; }
+.heroart { min-height: 280px; position: relative; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); background: #eeede6; }
+.heroart::before { content: ""; position: absolute; inset: 19px; border: 1px solid rgba(25,42,59,.10); }
+.field { width: min(82%, 360px); aspect-ratio: 1.35; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); place-items: center; }
+.field::before, .field::after { content: ""; position: absolute; background: rgba(25,42,59,.09); }
+.field::before { left: 10%; right: 10%; top: 50%; height: 1px; }
+.field::after { top: 10%; bottom: 10%; left: 50%; width: 1px; }
+.field span { z-index: 1; width: 5px; height: 5px; border: 1px solid #9aa7aa; border-radius: 50%; background: #eeede6; }
+.field span:nth-child(13) { width: 17px; height: 17px; border: 3px solid var(--gold); background: var(--surface); box-shadow: 0 0 0 7px rgba(165,138,91,.10); }
+.field-label { position: absolute; left: 21px; bottom: 17px; color: #7d8889; font-size: 8px; letter-spacing: 1.35px; }
+.field-index { position: absolute; top: 18px; right: 20px; color: var(--gold); font-size: 8px; letter-spacing: 1.2px; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 9px; margin: 17px 0 31px; }
+.metric { min-height: 91px; padding: 15px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
+.metric span { display: block; color: var(--muted); font-size: 8px; font-weight: 750; letter-spacing: 1.1px; }
+.metric b { display: block; margin: 8px 0 3px; color: var(--ink); font-size: 20px; font-weight: 680; letter-spacing: -.5px; }
+.metric small { color: #8b969d; font-size: 9px; }
+.sectionhead { display: flex; align-items: end; justify-content: space-between; margin-bottom: 13px; }
+.sectionhead h2 { margin: 6px 0 0; font-size: 23px; font-weight: 620; letter-spacing: -.8px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 9px; }
+.card { min-height: 125px; display: block; padding: 17px; text-align: left; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; transition: border-color .16s, background .16s; }
+.card:hover, .card.gazehover { border-color: #aabdc9; background: #fbfcfa; }
+.card b { font-size: 12px; font-weight: 680; }
+.card p { margin: 9px 0 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.page { margin: 2px 0 24px; }
+.page h1 { margin: 10px 0 9px; font-size: clamp(37px, 4.1vw, 53px); font-weight: 650; letter-spacing: -2.8px; }
+.page p { max-width: 770px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+.trackgrid { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(310px,.9fr); gap: 13px; }
+.panel, .keyboard, .setting { min-width: 0; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
+.panelhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+.panelhead b { font-size: 13px; font-weight: 680; letter-spacing: -.2px; }
+.tiny { margin-bottom: 4px; font-size: 8px; }
+.camera { position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: 3px; background: #172f43; }
+.camera video, .camera canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.camera video { opacity: 0; }
+.camera video.ready { opacity: 1; }
+.camera canvas { pointer-events: none; }
+.placeholder { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 20px; color: #e8edf0; text-align: center; font-size: 10px; }
+.placeholder strong { font-size: 13px; font-weight: 650; }
+.camera.hasvideo .placeholder { display: none; }
+.camfoot { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; color: var(--muted); font-size: 9px; }
+.stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+.stat { min-width: 0; padding: 11px; background: #f7f7f2; border: 1px solid #e7e7df; border-radius: 3px; }
+.stat span { color: var(--muted); font-size: 8px; letter-spacing: .95px; }
+.stat b { display: block; margin: 6px 0 2px; color: var(--ink); font-size: 16px; overflow-wrap: anywhere; }
+.stat small { color: #8b969d; font-size: 8px; }
+.statuslist { margin-top: 12px; border-top: 1px solid var(--line); }
+.statusrow { display: flex; justify-content: space-between; gap: 12px; padding: 9px 2px; border-bottom: 1px solid #ecece6; color: var(--muted); font-size: 9px; }
+.statusrow b { max-width: 58%; color: var(--ink-soft); text-align: right; overflow-wrap: anywhere; }
+.hint { margin-top: 11px; padding: 12px; background: #f5f5ef; border-left: 2px solid #c6b58f; color: #687684; font-size: 10px; line-height: 1.7; }
+.calbox { height: 370px; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 3px; background: #f3f2ec; }
+.calbox::before, .calbox::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); border: 1px solid rgba(83,124,158,.16); border-radius: 50%; width: 220px; height: 220px; }
+.calbox::after { width: 330px; height: 330px; }
+.calcenter { position: absolute; inset: 0; display: grid; align-content: center; justify-content: center; text-align: center; pointer-events: none; }
+.calcenter b { font-size: 13px; font-weight: 680; }
+.calcenter span { max-width: 300px; margin-top: 6px; padding: 0 14px; color: var(--muted); font-size: 9px; line-height: 1.6; }
+.calcontrols { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; color: var(--muted); font-size: 9px; }
+.keyboard { padding: 18px; }
+.composer { width: 100%; min-height: 108px; resize: vertical; padding: 15px; color: var(--ink); background: #fbfbf8; border: 1px solid var(--line-strong); border-radius: 3px; font-size: 14px; line-height: 1.6; }
+.keys { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 6px; margin-top: 12px; }
+.key { min-width: 0; min-height: 48px; padding: 5px; color: var(--ink-soft); background: #f2f2ed; border: 1px solid #e1e1d9; border-radius: 3px; font-size: 11px; font-weight: 680; }
+.key:hover, .key.gazehover { background: var(--blue-soft); border-color: #a9bdca; }
+.key.space { grid-column: span 4; }
+.key.wide { grid-column: span 2; }
+.settings { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.setting { padding: 18px; }
+.setting h3 { margin: 11px 0 5px; font-size: 13px; font-weight: 680; }
+.setting p { color: var(--muted); font-size: 10px; line-height: 1.7; }
+.range { display: flex; align-items: center; gap: 12px; }
+.range input { width: 100%; accent-color: var(--navy); }
+.range b { min-width: 42px; color: var(--ink-soft); font-size: 10px; text-align: right; }
+.cursor { position: fixed; z-index: 9998; display: none; width: 22px; height: 22px; pointer-events: none; border: 2px solid white; border-radius: 50%; background: rgba(83,124,158,.42); box-shadow: 0 0 0 2px var(--navy), 0 2px 10px rgba(20,40,60,.24); transform: translate(-50%,-50%); will-change: left,top; }
+.cursor::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--navy); }
+.cursor.show { display: block; }
+.cursor.click { transform: translate(-50%,-50%) scale(.78); }
+.gazehover { outline: 2px solid #7d9fb7 !important; outline-offset: 2px !important; }
+.overlay { position: fixed; inset: 0; z-index: 9990; display: none; background: rgba(245,244,239,.98); }
+.overlay.show { display: block; }
+.overlaytext { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: min(540px, calc(100vw - 30px)); padding: 15px 18px; background: var(--surface); border: 1px solid var(--line); text-align: center; }
+.overlaytext b { font-size: 14px; }
+.overlaytext p { margin: 6px 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
+.cancelcal { position: absolute; top: 25px; right: 25px; }
+.progress { height: 5px; margin-top: 10px; overflow: hidden; background: #e5e5de; }
+.progress i { display: block; width: 0; height: 100%; background: var(--gold); transition: width .15s linear; }
+.target { position: absolute; width: 22px; height: 22px; border: 4px solid var(--surface); border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 2px var(--navy), 0 0 0 9px rgba(23,54,83,.10); transform: translate(-50%,-50%); animation: target-pulse 1.2s ease-in-out infinite; }
+@keyframes target-pulse { 50% { box-shadow: 0 0 0 2px var(--navy), 0 0 0 14px rgba(23,54,83,.055); } }
+.toast { position: fixed; z-index: 10000; bottom: 22px; left: 50%; max-width: min(560px, calc(100vw - 30px)); padding: 12px 16px; transform: translate(-50%,14px); opacity: 0; pointer-events: none; background: var(--navy); color: white; border-radius: 3px; font-size: 11px; line-height: 1.5; text-align: center; transition: opacity .18s, transform .18s; }
+.toast.show { opacity: 1; transform: translate(-50%,0); }
+footer { display: flex; justify-content: space-between; gap: 12px; padding: 24px 2px 8px; color: #929b9a; font-size: 8px; letter-spacing: 1.1px; }
+@media (max-width: 1000px) {
+  .app { grid-template-columns: 1fr; gap: 15px; padding: 14px; }
+  .sidebar { position: relative; top: auto; height: auto; min-height: 0; padding: 12px 13px; }
+  .brand { padding: 0 4px 12px; }
+  .navlabel, .sidefoot { display: none; }
+  .nav { display: flex; overflow-x: auto; gap: 4px; padding-bottom: 2px; }
+  .nav button { flex: 0 0 auto; height: 38px; white-space: nowrap; }
+  main { padding: 0 2px; }
+  .trackgrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .app { padding: 10px; }
+  .topbar { margin-bottom: 22px; }
+  .hero { grid-template-columns: 1fr; gap: 17px; padding: 10px 1% 22px; }
+  .heroart { min-height: 195px; grid-row: 1; }
+  .hero h1 { margin-top: 13px; font-size: 49px; letter-spacing: -3px; }
+  .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cards, .settings { grid-template-columns: 1fr; }
+  .keys { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .calbox { height: 310px; }
+  .page h1 { font-size: 39px; letter-spacing: -2px; }
+  .calcontrols, footer { align-items: flex-start; flex-direction: column; }
+  .cancelcal { top: auto; right: 15px; bottom: 18px; }
+  .overlaytext { top: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+.skip-link { position: fixed; top: 10px; left: 10px; z-index: 10001; padding: 10px 14px; color: white; background: var(--navy); transform: translateY(-150%); }
+.skip-link:focus { transform: translateY(0); }
+.card { font: inherit; }
+
+
+/* Aarambh Gaze — refreshed colour edition: clear, confident, accessible. */
+:root {
+  color-scheme: light;
+  --paper: #edf4f8;
+  --surface: #ffffff;
+  --surface-soft: #e4eef4;
+  --ink: #142b40;
+  --ink-soft: #38566d;
+  --muted: #687f90;
+  --line: #d7e3eb;
+  --line-strong: #b9ccd9;
+  --navy: #123b59;
+  --blue: #087f8c;
+  --blue-soft: #e0f2f2;
+  --gold: #c17c18;
+  --green: #137b62;
+  --shadow: 0 16px 42px rgba(21, 54, 76, .085);
+  background: var(--paper);
+  color: var(--ink);
+}
+html { background: var(--paper); }
+body {
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(8,127,140,.075), transparent 34rem),
+    linear-gradient(145deg, #f3f7f9 0%, #edf4f8 55%, #f6f3eb 100%);
+  color: var(--ink);
+}
+.app { gap: 25px; }
+.sidebar {
+  background: rgba(255,255,255,.94);
+  border: 1px solid rgba(191,210,222,.8);
+  border-radius: 16px;
+  box-shadow: 0 12px 34px rgba(24,58,78,.07);
+  backdrop-filter: blur(12px);
+}
+.brand { padding-bottom: 31px; }
+.brand img { border-radius: 12px; box-shadow: 0 5px 14px rgba(18,59,89,.16); }
+.brandname em { color: var(--blue); }
+.brandtag { color: #71899a; }
+.navlabel, .eyebrow, .kicker, .tiny { color: #71899a; }
+.nav button {
+  border-radius: 9px;
+  color: #526d80;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+.nav button:hover { background: #edf5f7; color: var(--navy); transform: translateX(2px); }
+.nav button.active {
+  background: linear-gradient(100deg, #e0f2f2, #edf5f8);
+  color: #0c5367;
+  box-shadow: inset 3px 0 0 #07828d;
+}
+.nav button.active span { color: #087f8c; }
+.sidefoot { border-top-color: #e2eaf0; }
+.privacyicon { color: #c17c18; }
+.topbar { border-bottom-color: #d9e4eb; }
+.crumb { color: #8193a0; }
+.statuspill {
+  border-color: #d5e2e9;
+  background: rgba(255,255,255,.88);
+  color: #61798a;
+  box-shadow: 0 2px 8px rgba(24,58,78,.035);
+}
+.statuspill.live { color: #11664f; background: #e8f6f0; border-color: #b8dfd0; }
+.statuspill.live .statusdot { background: #168568; box-shadow: 0 0 0 4px rgba(22,133,104,.12); }
+.eyebrow { color: #a56b17; }
+.eyebrow::before { background: #d49a3b; }
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 348px;
+  padding: 26px 2.8% 30px;
+  border: 1px solid #d8e5ec;
+  border-radius: 18px;
+  background: linear-gradient(112deg, rgba(255,255,255,.98) 0%, rgba(247,251,252,.97) 56%, rgba(230,243,244,.96) 100%);
+  box-shadow: var(--shadow);
+}
+.hero h1 { color: #142f48; letter-spacing: -4.2px; }
+.hero h1 em, .page h1 em { color: #087f8c; }
+.lead { color: #647d8e; }
+.btn { border-radius: 9px; min-height: 45px; }
+.btn.primary {
+  background: linear-gradient(105deg, #123b59, #0b6174);
+  box-shadow: 0 7px 16px rgba(18,78,102,.18);
+}
+.btn.primary:hover:not(:disabled) {
+  background: linear-gradient(105deg, #174968, #087f8c);
+  box-shadow: 0 9px 20px rgba(18,78,102,.23);
+}
+.btn.secondary {
+  background: #fff;
+  color: #294c63;
+  border-color: #cbdce5;
+}
+.btn.secondary:hover:not(:disabled) { background: #e8f4f5; border-color: #9bc8cd; }
+.heroart {
+  min-height: 280px;
+  border: 1px solid #164f69;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(17,130,145,.35), transparent 44%),
+    linear-gradient(145deg, #173d5a 0%, #102d47 52%, #0c5261 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 12px 25px rgba(17,53,77,.15);
+}
+.heroart::before { border-color: rgba(219,239,242,.18); border-radius: 9px; }
+.field::before, .field::after { background: rgba(216,239,242,.2); }
+.field span { border-color: #9dc4ca; background: #173d5a; }
+.field span:nth-child(13) {
+  border-color: #f0b34d;
+  background: #f7fbfa;
+  box-shadow: 0 0 0 7px rgba(240,179,77,.16), 0 0 25px rgba(240,179,77,.2);
+}
+.field-label { color: #c0d8df; }
+.field-index { color: #ffc86a; }
+.metrics { gap: 11px; }
+.metric {
+  border: 1px solid #d8e4eb;
+  border-radius: 12px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 6px 18px rgba(23,57,78,.045);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.metric:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(23,57,78,.08); }
+.metric span { color: #6e8796; }
+.metric b { color: #173b55; }
+.metric small { color: #7e929f; }
+.sectionhead h2 { color: #17364d; }
+.cards { gap: 11px; }
+.card {
+  border: 1px solid #d8e4eb;
+  border-radius: 12px;
+  background: rgba(255,255,255,.95);
+  box-shadow: 0 6px 18px rgba(23,57,78,.04);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.card:hover, .card.gazehover {
+  transform: translateY(-3px);
+  border-color: #91c4c9;
+  background: #fff;
+  box-shadow: 0 12px 24px rgba(23,78,91,.09);
+}
+.card b { color: #173b55; }
+.card p { color: #6d8493; }
+.page h1 { color: #17364d; }
+.page p { color: #667f90; }
+.panel, .keyboard, .setting {
+  border: 1px solid #d6e3ea;
+  border-radius: 13px;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 8px 22px rgba(23,57,78,.045);
+}
+.panelhead b { color: #183b54; }
+.camera { border-radius: 9px; background: #0e2f48; }
+.placeholder { color: #e8f3f5; }
+.stats { gap: 8px; }
+.stat {
+  border: 1px solid #e0eaf0;
+  border-radius: 8px;
+  background: #f1f7f9;
+}
+.stat span { color: #6b8494; }
+.stat b { color: #173b55; }
+.stat small { color: #7b909d; }
+.statuslist { border-top-color: #e0e9ef; }
+.statusrow { border-bottom-color: #e8eef2; color: #718797; }
+.statusrow b { color: #31546b; }
+.hint {
+  border-left: 3px solid #d49a3b;
+  border-radius: 0 8px 8px 0;
+  background: #f7f6f0;
+  color: #647989;
+}
+.calbox {
+  border: 1px solid #d5e3ea;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(8,127,140,.08), transparent 44%),
+    linear-gradient(145deg, #f7fbfc, #eaf3f6);
+}
+.calbox::before, .calbox::after { border-color: rgba(8,127,140,.16); }
+.calcenter b { color: #173d56; }
+.calcenter span { color: #6e8493; }
+.keyboard { padding: 19px; }
+.composer {
+  border: 1px solid #cbdce5;
+  border-radius: 9px;
+  background: #f8fbfc;
+}
+.key {
+  border: 1px solid #d8e5ec;
+  border-radius: 7px;
+  background: #eef5f8;
+  color: #294f66;
+  transition: background .14s ease, border-color .14s ease, transform .14s ease;
+}
+.key:hover, .key.gazehover {
+  background: #dff1f2;
+  border-color: #85bec4;
+  color: #075c6c;
+  transform: translateY(-1px);
+}
+.setting h3 { color: #183d55; }
+.setting p { color: #6c8392; }
+.range input { accent-color: #087f8c; }
+.range b { color: #31566c; }
+.cursor {
+  border-color: #fff;
+  background: rgba(8,127,140,.55);
+  box-shadow: 0 0 0 2px #0d596a, 0 2px 12px rgba(5,37,54,.3);
+}
+.cursor::after { background: #f4bd58; }
+.gazehover { outline-color: #087f8c !important; }
+.overlay { background: rgba(12,35,54,.965); }
+.overlaytext {
+  border: 1px solid rgba(195,220,229,.85);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(0,0,0,.18);
+}
+.overlaytext b { color: #163c56; }
+.overlaytext p { color: #668091; }
+.progress { border-radius: 99px; background: #e4edf1; }
+.progress i { background: linear-gradient(90deg, #087f8c, #f0b34d); }
+.target {
+  border-color: #fff;
+  background: #f0b34d;
+  box-shadow: 0 0 0 2px #0b6979, 0 0 0 9px rgba(240,179,77,.22), 0 4px 16px rgba(0,0,0,.18);
+}
+@keyframes target-pulse {
+  50% { box-shadow: 0 0 0 2px #0b6979, 0 0 0 15px rgba(240,179,77,.12), 0 4px 16px rgba(0,0,0,.18); }
+}
+.toast {
+  border: 1px solid rgba(222,239,241,.16);
+  border-radius: 9px;
+  background: #123b59;
+  box-shadow: 0 9px 28px rgba(9,33,50,.24);
+}
+footer { color: #7d929f; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: 3px solid #0a8994;
+  outline-offset: 3px;
+}
+.skip-link { border-radius: 8px; background: #123b59; }
+@media (max-width: 1000px) {
+  .sidebar { border-radius: 13px; }
+  .nav button.active { box-shadow: inset 0 -3px 0 #07828d; }
+}
+@media (max-width: 680px) {
+  .hero { border-radius: 14px; }
+  .heroart { border-radius: 11px; }
+  .metric, .card, .panel, .keyboard, .setting { border-radius: 10px; }
+}
+
+
+/* -------------------------------------------------------------------------
+   AARAMBH GAZE · LIQUID GLASS EDITION
+   Visual-only layer. The application markup and tracking logic stay intact.
+   ------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --paper: #f2f4f8;
+  --surface: rgba(255,255,255,.58);
+  --surface-soft: rgba(255,255,255,.38);
+  --ink: #171d2a;
+  --ink-soft: #4d586b;
+  --muted: #788398;
+  --line: rgba(255,255,255,.82);
+  --line-strong: rgba(181,193,214,.54);
+  --navy: #34425e;
+  --blue: #7187e8;
+  --blue-soft: rgba(126,146,235,.12);
+  --gold: #b78d52;
+  --green: #428b78;
+  --shadow: 0 24px 70px rgba(55,67,100,.10), 0 3px 12px rgba(55,67,100,.045), inset 0 1px 0 rgba(255,255,255,.88);
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+html { background: #f2f4f8; }
+body {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 8% 4%, rgba(173,190,255,.26), transparent 34rem),
+    radial-gradient(ellipse at 91% 14%, rgba(174,224,226,.27), transparent 31rem),
+    radial-gradient(ellipse at 54% 92%, rgba(233,215,190,.18), transparent 36rem),
+    linear-gradient(145deg, #f7f8fb 0%, #eef1f7 48%, #f5f6f9 100%);
+  color: var(--ink);
+}
+body::before, body::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 999px;
+  filter: blur(2px);
+  will-change: transform;
+}
+body::before {
+  width: 38vw; height: 38vw; min-width: 330px; min-height: 330px;
+  left: -13vw; top: 22vh;
+  background: radial-gradient(circle at 42% 42%, rgba(160,178,255,.18), rgba(177,203,255,.07) 38%, transparent 70%);
+  animation: glass-drift-a 26s ease-in-out infinite alternate;
+}
+body::after {
+  width: 34vw; height: 34vw; min-width: 300px; min-height: 300px;
+  right: -10vw; top: 48vh;
+  background: radial-gradient(circle at 48% 48%, rgba(148,213,213,.17), rgba(187,220,231,.06) 42%, transparent 70%);
+  animation: glass-drift-b 32s ease-in-out infinite alternate;
+}
+@keyframes glass-drift-a { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(8vw,-5vh,0) scale(1.12); } }
+@keyframes glass-drift-b { from { transform: translate3d(0,0,0) scale(1.08); } to { transform: translate3d(-7vw,5vh,0) scale(.94); } }
+.app {
+  position: relative;
+  z-index: 1;
+  width: min(1530px, 100%);
+  gap: 22px;
+  padding: 22px;
+}
+.sidebar {
+  top: 20px;
+  height: calc(100vh - 40px);
+  min-height: 590px;
+  padding: 20px 14px 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.88);
+  border-radius: 27px;
+  background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(255,255,255,.40));
+  -webkit-backdrop-filter: blur(34px) saturate(175%);
+  backdrop-filter: blur(34px) saturate(175%);
+  box-shadow: 0 22px 64px rgba(51,65,99,.095), 0 2px 8px rgba(51,65,99,.035), inset 0 1px 0 rgba(255,255,255,.96), inset 0 -1px 0 rgba(255,255,255,.34);
+}
+.sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 170px;
+  pointer-events: none;
+  background: linear-gradient(160deg, rgba(255,255,255,.56), transparent 76%);
+  border-radius: inherit;
+}
+.brand { position: relative; padding: 3px 8px 34px; }
+.brand img {
+  width: 44px; height: 44px;
+  border-radius: 15px;
+  box-shadow: 0 7px 18px rgba(74,91,143,.16), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.brandname { letter-spacing: 1.15px; color: #252d40; }
+.brandname em { color: #6e81d6; }
+.brandtag { color: #8992a5; letter-spacing: 1.2px; }
+.navlabel, .eyebrow, .kicker, .tiny { color: #8791a5; }
+.nav button {
+  position: relative;
+  height: 45px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  padding: 0 12px;
+  color: #69748a;
+  transition: background .28s ease, color .28s ease, border-color .28s ease, transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease;
+}
+.nav button span { color: #9aa3b5; }
+.nav button:hover {
+  transform: translateX(2px);
+  color: #34415f;
+  background: rgba(255,255,255,.48);
+  border-color: rgba(255,255,255,.82);
+  box-shadow: 0 5px 16px rgba(57,70,108,.045), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.nav button.active {
+  color: #394878;
+  border-color: rgba(255,255,255,.96);
+  background: linear-gradient(115deg, rgba(255,255,255,.88), rgba(226,232,255,.52));
+  box-shadow: 0 8px 22px rgba(79,96,157,.09), inset 0 1px 0 #fff, inset 0 0 0 1px rgba(133,150,224,.07);
+}
+.nav button.active span { color: #7184dc; }
+.sidefoot { border-top: 1px solid rgba(255,255,255,.8); }
+.privacyicon { color: #b18c5a; }
+.sidefoot b { color: #46516a; }
+.sidefoot p { color: #8992a4; }
+main { padding: 0 2px; }
+.topbar {
+  height: 52px;
+  padding: 0 16px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 18px;
+  background: rgba(255,255,255,.38);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: 0 8px 28px rgba(55,67,100,.035), inset 0 1px 0 rgba(255,255,255,.88);
+}
+.crumb { color: #9aa2b2; }
+.crumb b { color: #4b5872; }
+.statuspill {
+  border: 1px solid rgba(255,255,255,.9);
+  background: rgba(255,255,255,.58);
+  color: #7b8599;
+  box-shadow: 0 4px 12px rgba(60,72,106,.045), inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.statuspill.live { color: #397969; background: rgba(227,246,239,.72); border-color: rgba(255,255,255,.94); }
+.statuspill.live .statusdot { animation: live-breathe 2.2s ease-in-out infinite; }
+@keyframes live-breathe { 50% { box-shadow: 0 0 0 6px rgba(66,139,120,.07), 0 0 13px rgba(66,139,120,.32); } }
+.view { animation: glass-enter .48s cubic-bezier(.18,.72,.2,1) both; }
+@keyframes glass-enter { from { opacity: 0; transform: translateY(12px) scale(.995); filter: blur(4px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.eyebrow { color: #8b7a65; }
+.eyebrow::before { background: linear-gradient(90deg, #b39a78, #d4c7b4); }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 355px;
+  padding: 29px 3% 31px;
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 31px;
+  background:
+    radial-gradient(ellipse at 92% 7%, rgba(201,211,255,.42), transparent 44%),
+    radial-gradient(ellipse at 58% 105%, rgba(206,236,234,.35), transparent 48%),
+    linear-gradient(125deg, rgba(255,255,255,.82), rgba(255,255,255,.43));
+  -webkit-backdrop-filter: blur(36px) saturate(175%);
+  backdrop-filter: blur(36px) saturate(175%);
+  box-shadow: 0 26px 72px rgba(62,75,111,.105), 0 3px 12px rgba(62,75,111,.04), inset 0 1px 0 rgba(255,255,255,.98), inset 0 -1px 0 rgba(255,255,255,.52);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 56%; height: 170%;
+  top: -50%; right: -14%;
+  transform: rotate(23deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.32) 44%, rgba(255,255,255,.05) 68%, transparent);
+  filter: blur(3px);
+  pointer-events: none;
+  animation: hero-sheen 13s ease-in-out infinite;
+}
+.hero > div { position: relative; z-index: 1; }
+@keyframes hero-sheen { 0%,100% { translate: -22% 0; opacity: .35; } 50% { translate: 18% 0; opacity: .8; } }
+.hero h1 { color: #20283b; letter-spacing: -4.5px; font-weight: 640; }
+.hero h1 em, .page h1 em { color: #7184d8; }
+.lead { color: #707b90; }
+.actions { gap: 10px; }
+.btn {
+  position: relative;
+  overflow: hidden;
+  min-height: 45px;
+  padding: 0 19px;
+  border-radius: 999px;
+  font-size: 11px;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, background .25s ease, border-color .25s ease;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(115deg, transparent 18%, rgba(255,255,255,.34) 48%, transparent 76%);
+  transform: translateX(-80%);
+  transition: transform .55s ease, opacity .2s ease;
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px); }
+.btn:hover:not(:disabled)::after { opacity: 1; transform: translateX(80%); }
+.btn.primary {
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.62);
+  background: linear-gradient(115deg, #586aa9, #7e8ddd 58%, #8e9ce8);
+  box-shadow: 0 10px 24px rgba(91,108,180,.24), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(33,48,103,.12);
+}
+.btn.primary:hover:not(:disabled) {
+  background: linear-gradient(115deg, #5265a8, #8191e6 58%, #a0abea);
+  box-shadow: 0 14px 28px rgba(91,108,180,.29), inset 0 1px 0 rgba(255,255,255,.42);
+}
+.btn.secondary {
+  color: #59647c;
+  border: 1px solid rgba(255,255,255,.94);
+  background: rgba(255,255,255,.55);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 5px 16px rgba(55,67,100,.055), inset 0 1px 0 rgba(255,255,255,.96), inset 0 -1px 0 rgba(255,255,255,.55);
+}
+.btn.secondary:hover:not(:disabled) { color: #414f7b; background: rgba(255,255,255,.8); border-color: #fff; box-shadow: 0 9px 22px rgba(55,67,100,.085), inset 0 1px 0 #fff; }
+.heroart {
+  isolation: isolate;
+  min-height: 286px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 25px;
+  background:
+    radial-gradient(circle at 50% 47%, rgba(255,255,255,.92), rgba(238,241,255,.57) 34%, transparent 66%),
+    linear-gradient(145deg, rgba(255,255,255,.78), rgba(223,231,250,.48) 52%, rgba(223,242,238,.54));
+  box-shadow: 0 16px 40px rgba(93,107,153,.09), inset 0 1px 0 rgba(255,255,255,.98), inset 0 -1px 0 rgba(255,255,255,.65);
+}
+.heroart::before {
+  inset: 12px;
+  border: 1px solid rgba(255,255,255,.84);
+  border-radius: 18px;
+  box-shadow: inset 0 1px 12px rgba(255,255,255,.52);
+}
+.heroart::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 210px; height: 210px;
+  left: 50%; top: 48%;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, rgba(255,255,255,.98), rgba(255,255,255,.42) 28%, rgba(174,190,245,.17) 52%, rgba(183,226,220,.11) 66%, transparent 72%);
+  filter: blur(1px);
+  box-shadow: 0 0 42px rgba(255,255,255,.58), 0 20px 48px rgba(117,133,187,.08);
+  animation: glass-orb 8s ease-in-out infinite alternate;
+}
+@keyframes glass-orb { from { transform: translate(-52%,-49%) scale(.96); } to { transform: translate(-48%,-52%) scale(1.055); } }
+.field, .field-index, .field-label { position: relative; z-index: 1; }
+.field { z-index: 1; filter: drop-shadow(0 4px 10px rgba(90,105,167,.12)); animation: field-float 7s ease-in-out infinite; }
+@keyframes field-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.field::before, .field::after { background: rgba(112,128,184,.16); }
+.field span { width: 6px; height: 6px; border: 1px solid rgba(255,255,255,.96); background: rgba(126,145,219,.40); box-shadow: 0 1px 4px rgba(82,98,158,.16); }
+.field span:nth-child(13) {
+  width: 18px; height: 18px;
+  border: 3px solid rgba(255,255,255,.98);
+  background: linear-gradient(145deg, #9aa9ef, #8acac5);
+  box-shadow: 0 0 0 6px rgba(255,255,255,.38), 0 0 28px rgba(130,147,224,.32), 0 0 0 1px rgba(120,139,210,.25);
+  animation: center-glow 3.8s ease-in-out infinite;
+}
+@keyframes center-glow { 50% { box-shadow: 0 0 0 10px rgba(255,255,255,.27), 0 0 38px rgba(130,147,224,.45), 0 0 0 1px rgba(120,139,210,.22); } }
+.field-label { color: #8993a8; }
+.field-index { color: #8b81a3; }
+.metrics { gap: 12px; margin-top: 19px; }
+.metric {
+  position: relative;
+  overflow: hidden;
+  min-height: 100px;
+  padding: 17px 16px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(255,255,255,.40));
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
+  box-shadow: 0 10px 28px rgba(59,73,110,.06), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.metric::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.98),transparent); }
+.metric:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(59,73,110,.09), inset 0 1px 0 #fff; }
+.metric span { color: #8992a5; }
+.metric b { color: #303a55; }
+.metric small { color: #929bae; }
+.sectionhead h2 { color: #252e42; font-weight: 620; }
+.cards { gap: 12px; }
+.card {
+  position: relative;
+  overflow: hidden;
+  min-height: 132px;
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(255,255,255,.7), rgba(255,255,255,.38));
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  backdrop-filter: blur(26px) saturate(160%);
+  box-shadow: 0 9px 26px rgba(59,73,110,.055), inset 0 1px 0 rgba(255,255,255,.96);
+  transition: transform .32s cubic-bezier(.2,.8,.2,1), box-shadow .32s ease, border-color .32s ease, background .32s ease;
+}
+.card::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; background:linear-gradient(120deg,rgba(255,255,255,.6),transparent 48%); transition:opacity .3s ease; }
+.card:hover, .card.gazehover { transform: translateY(-4px) scale(1.006); border-color: rgba(255,255,255,1); background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,255,255,.52)); box-shadow: 0 17px 38px rgba(59,73,110,.095), inset 0 1px 0 #fff; }
+.card:hover::before, .card.gazehover::before { opacity: 1; }
+.card b { position:relative; color: #37425d; }
+.card p { position:relative; color: #7b879b; }
+.page h1 { color: #252e42; }
+.page p { color: #748096; }
+.trackgrid { gap: 15px; }
+.panel, .keyboard, .setting {
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 23px;
+  background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(255,255,255,.42));
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  backdrop-filter: blur(28px) saturate(165%);
+  box-shadow: 0 15px 42px rgba(59,73,110,.07), inset 0 1px 0 rgba(255,255,255,.96), inset 0 -1px 0 rgba(255,255,255,.38);
+}
+.panelhead b { color: #37425b; }
+.camera { border: 1px solid rgba(255,255,255,.5); border-radius: 15px; box-shadow: 0 8px 22px rgba(36,48,77,.12), inset 0 1px 0 rgba(255,255,255,.16); }
+.stats { gap: 9px; }
+.stat { border: 1px solid rgba(255,255,255,.88); border-radius: 13px; background: rgba(255,255,255,.48); box-shadow: inset 0 1px 0 rgba(255,255,255,.82); }
+.stat span { color: #8993a6; }
+.stat b { color: #39445e; }
+.stat small { color: #98a1b1; }
+.statuslist { border-top-color: rgba(255,255,255,.85); }
+.statusrow { border-bottom-color: rgba(255,255,255,.74); color: #8791a4; }
+.statusrow b { color: #55617a; }
+.hint { border-left: 2px solid rgba(169,145,111,.6); border-radius: 0 12px 12px 0; background: rgba(255,255,255,.40); color: #778296; }
+.calbox {
+  border: 1px solid rgba(255,255,255,.94);
+  border-radius: 19px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,.94), rgba(229,233,250,.38) 38%, transparent 65%),
+    linear-gradient(145deg, rgba(255,255,255,.62), rgba(228,237,243,.42));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 8px 22px rgba(59,73,110,.045);
+}
+.calbox::before, .calbox::after { border-color: rgba(130,145,201,.17); }
+.calcenter b { color: #37425c; }
+.calcenter span { color: #8590a4; }
+.calcontrols { color: #8993a5; }
+.keyboard { padding: 20px; }
+.composer {
+  color: #34405b;
+  border: 1px solid rgba(255,255,255,.96);
+  border-radius: 15px;
+  background: rgba(255,255,255,.56);
+  box-shadow: inset 0 2px 8px rgba(66,77,113,.035), 0 1px 0 rgba(255,255,255,.88);
+}
+.key {
+  border: 1px solid rgba(255,255,255,.94);
+  border-radius: 12px;
+  color: #596580;
+  background: linear-gradient(145deg, rgba(255,255,255,.82), rgba(234,238,248,.62));
+  box-shadow: 0 3px 9px rgba(59,73,110,.045), inset 0 1px 0 #fff;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.key:hover, .key.gazehover { transform: translateY(-2px); color: #44558d; background: rgba(255,255,255,.96); border-color: #fff; box-shadow: 0 8px 17px rgba(84,100,162,.12), inset 0 1px 0 #fff; }
+.setting h3 { color: #3b4660; }
+.setting p { color: #7b879a; }
+.range input { accent-color: #7889df; }
+.range b { color: #586582; }
+.cursor { border-color: rgba(255,255,255,.98); background: rgba(123,143,224,.4); box-shadow: 0 0 0 2px rgba(83,99,164,.85), 0 4px 18px rgba(67,83,143,.24); }
+.cursor::after { background: #fff; box-shadow: 0 0 9px rgba(255,255,255,.8); }
+.gazehover { outline-color: #8192e5 !important; }
+.overlay { background: rgba(36,43,65,.42); -webkit-backdrop-filter: blur(24px) saturate(130%); backdrop-filter: blur(24px) saturate(130%); }
+.overlaytext {
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(255,255,255,.91), rgba(255,255,255,.72));
+  -webkit-backdrop-filter: blur(32px) saturate(175%);
+  backdrop-filter: blur(32px) saturate(175%);
+  box-shadow: 0 24px 65px rgba(20,29,56,.2), inset 0 1px 0 #fff;
+}
+.overlaytext b { color: #333e59; }
+.overlaytext p { color: #78839a; }
+.progress { height: 6px; border-radius: 99px; background: rgba(121,135,175,.13); }
+.progress i { border-radius: inherit; background: linear-gradient(90deg, #8e9ce9, #91cfc9, #d9b98d); box-shadow: 0 0 12px rgba(130,150,226,.32); }
+.target { border: 3px solid rgba(255,255,255,.98); background: linear-gradient(145deg,#8c9ce9,#93cfc8); box-shadow: 0 0 0 2px rgba(113,130,204,.65), 0 0 0 10px rgba(255,255,255,.38), 0 7px 23px rgba(95,111,183,.22); animation: target-glass-pulse 1.45s ease-in-out infinite; }
+@keyframes target-glass-pulse { 50% { box-shadow: 0 0 0 2px rgba(113,130,204,.62), 0 0 0 17px rgba(255,255,255,.22), 0 7px 29px rgba(95,111,183,.27); } }
+.toast { border: 1px solid rgba(255,255,255,.36); border-radius: 14px; background: rgba(49,60,91,.88); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: 0 12px 34px rgba(32,42,71,.2), inset 0 1px 0 rgba(255,255,255,.22); }
+footer { color: #9ba3b2; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid #8495e5; outline-offset: 3px; }
+.skip-link { border-radius: 99px; background: #4e619f; }
+@media (max-width: 1000px) {
+  .app { gap: 14px; padding: 14px; }
+  .sidebar { border-radius: 22px; }
+  .nav button { border-radius: 13px; }
+}
+@media (max-width: 680px) {
+  .app { padding: 9px; }
+  .sidebar { border-radius: 19px; }
+  .hero { border-radius: 24px; }
+  .heroart { border-radius: 19px; }
+  .metric, .card, .panel, .keyboard, .setting { border-radius: 17px; }
+  .topbar { border-radius: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, .hero::before, .heroart::after, .field, .field span:nth-child(13), .statuspill.live .statusdot { animation: none !important; }
+  .view { animation: none !important; }
+}
+
+
+
+/* -------------------------------------------------------------------------
+   AARAMBH GAZE · SIDEBAR + REFRACTIVE GLASS REFINEMENT
+   Tracking/calibration JavaScript intentionally unchanged.
+   ------------------------------------------------------------------------- */
+.ag-filter-defs { position:absolute; width:0; height:0; overflow:hidden; pointer-events:none; }
+.sidebar {
+  position: sticky;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 22px 13px 16px;
+  border: 1px solid rgba(255,255,255,.76);
+  border-radius: 28px 23px 27px 22px;
+  background:
+    radial-gradient(ellipse at 12% 4%, rgba(255,255,255,.74), transparent 43%),
+    linear-gradient(148deg, rgba(255,255,255,.54), rgba(243,246,252,.25) 48%, rgba(255,255,255,.38));
+  -webkit-backdrop-filter: blur(25px) saturate(175%);
+  backdrop-filter: blur(25px) saturate(175%);
+  box-shadow:
+    0 24px 68px rgba(48,57,84,.10),
+    0 3px 10px rgba(48,57,84,.035),
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 1px 0 0 rgba(255,255,255,.55),
+    inset 0 -1px 0 rgba(255,255,255,.48);
+}
+.sidebar::before {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0 0 auto;
+  height:38%;
+  pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(162deg, rgba(255,255,255,.52), rgba(255,255,255,.10) 38%, transparent 78%);
+}
+.sidebar::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:-35% auto -35% -80%;
+  width:74%;
+  pointer-events:none;
+  transform:rotate(16deg);
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.18) 42%, rgba(255,255,255,.48) 50%, rgba(255,255,255,.12) 57%, transparent);
+  filter:blur(11px);
+  animation:ag-sidebar-caustic 17s ease-in-out infinite;
+}
+@keyframes ag-sidebar-caustic {
+  0%,100% { translate:0 0; opacity:.32; }
+  50% { translate:310% 0; opacity:.68; }
+}
+.sidebar > * { position:relative; z-index:1; }
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-height:43px;
+  margin:0 4px 19px;
+  padding:0 5px 19px;
+  border-bottom:1px solid rgba(255,255,255,.64);
+  color:#333b50;
+  text-decoration:none;
+}
+.brandmark {
+  display:block;
+  width:31px;
+  height:27px;
+  flex:0 0 31px;
+  color:#7785a9;
+  overflow:visible;
+  filter:drop-shadow(0 2px 5px rgba(90,104,147,.13));
+}
+.brandword {
+  display:block;
+  color:#30394e;
+  font-size:15px;
+  font-weight:630;
+  letter-spacing:-.48px;
+  line-height:1;
+  white-space:nowrap;
+}
+.brandword em {
+  color:#71809f;
+  font-style:normal;
+  font-weight:460;
+}
+.navlabel {
+  padding:0 12px 9px;
+  color:#9299aa;
+  font-size:10px;
+  font-weight:560;
+  letter-spacing:.15px;
+  text-transform:none;
+}
+.nav { display:grid; gap:5px; }
+.nav button {
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  height:43px;
+  padding:0 12px;
+  overflow:hidden;
+  border:1px solid transparent;
+  border-radius:13px;
+  background:transparent;
+  color:#747d91;
+  font-size:11.5px;
+  font-weight:540;
+  letter-spacing:-.08px;
+  transition:color .24s ease, background .24s ease, border-color .24s ease, transform .24s cubic-bezier(.2,.8,.2,1), box-shadow .24s ease;
+}
+.nav button::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  border-radius:inherit;
+  opacity:0;
+  background:linear-gradient(105deg, rgba(255,255,255,.76), rgba(255,255,255,.22));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98), inset 0 -1px 0 rgba(255,255,255,.44), 0 7px 20px rgba(69,81,119,.045);
+  transition:opacity .24s ease;
+}
+.nav button::after {
+  content:"";
+  position:absolute;
+  left:0;
+  top:10px;
+  bottom:10px;
+  width:2px;
+  border-radius:3px;
+  background:linear-gradient(180deg, #a8b7ea, #a8d5ce);
+  opacity:0;
+  transform:scaleY(.55);
+  transition:opacity .24s ease, transform .24s ease;
+}
+.nav button:hover {
+  color:#4d5873;
+  transform:translateX(2px);
+  background:rgba(255,255,255,.22);
+}
+.nav button.active {
+  color:#3e4a68;
+  border-color:rgba(255,255,255,.70);
+  background:rgba(255,255,255,.19);
+  box-shadow:0 5px 16px rgba(63,75,114,.035), inset 0 1px 0 rgba(255,255,255,.65);
+}
+.nav button.active::before { opacity:1; }
+.nav button.active::after { opacity:1; transform:scaleY(1); }
+.navicon {
+  width:18px !important;
+  height:18px;
+  flex:0 0 18px;
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  color:#8992a7 !important;
+  transition:color .24s ease, transform .24s ease;
+}
+.navicon svg {
+  display:block;
+  width:17px;
+  height:17px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.45;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.nav button:hover .navicon { color:#657496 !important; transform:translateY(-.5px); }
+.nav button.active .navicon { color:#7184b3 !important; }
+.sidefoot {
+  margin: auto 3px 0;
+  padding:16px 9px 3px;
+  border-top:1px solid rgba(255,255,255,.72);
+}
+.privacyicon {
+  display:flex;
+  width:19px;
+  height:19px;
+  align-items:center;
+  color:#8c9caa;
+}
+.privacyicon svg {
+  width:17px;
+  height:17px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.25;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.sidefoot b {
+  margin:8px 0 5px;
+  color:#58637a;
+  font-size:10.5px;
+  font-weight:590;
+  letter-spacing:-.08px;
+}
+.sidefoot p { color:#8992a4; font-size:9px; line-height:1.65; }
+
+/* Real backdrop refraction where the engine supports SVG filters in backdrop-filter. */
+.ag-refraction .sidebar {
+  -webkit-backdrop-filter:url(#ag-liquid-refraction) blur(23px) saturate(178%);
+  backdrop-filter:url(#ag-liquid-refraction) blur(23px) saturate(178%);
+}
+.ag-refraction .nav button.active {
+  -webkit-backdrop-filter:url(#ag-liquid-refraction) blur(17px) saturate(180%);
+  backdrop-filter:url(#ag-liquid-refraction) blur(17px) saturate(180%);
+}
+.ag-refraction .topbar,
+.ag-refraction .statuspill {
+  -webkit-backdrop-filter:url(#ag-liquid-refraction) blur(15px) saturate(178%);
+  backdrop-filter:url(#ag-liquid-refraction) blur(15px) saturate(178%);
+}
+/* Cross-engine specular rim: gives Safari/WebKit the same glass material, even
+   though its current backdrop-filter implementation does not render SVG displacement. */
+.sidebar, .topbar, .statuspill, .nav button.active {
+  background-clip:padding-box;
+}
+.topbar {
+  border-color:rgba(255,255,255,.82);
+  background:linear-gradient(112deg,rgba(255,255,255,.42),rgba(255,255,255,.22));
+  box-shadow:0 10px 30px rgba(51,63,96,.045), inset 0 1px 0 rgba(255,255,255,.96), inset 0 -1px 0 rgba(255,255,255,.42);
+}
+.statuspill {
+  border-color:rgba(255,255,255,.88);
+  background:linear-gradient(130deg,rgba(255,255,255,.68),rgba(255,255,255,.40));
+}
+@media (max-width:1000px) {
+  .sidebar { border-radius:22px; padding:14px 13px 12px; }
+  .brand { min-height:35px; margin-bottom:11px; padding:0 4px 11px; }
+  .brandmark { width:27px; height:24px; flex-basis:27px; }
+  .navlabel { display:none; }
+  .nav button { height:39px; border-radius:12px; }
+  .sidefoot { display:none; }
+}
+@media (max-width:680px) {
+  .sidebar { border-radius:19px; }
+  .brandword { font-size:14px; }
+  .nav { padding-bottom:1px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .sidebar::after { animation:none !important; }
+}
+
+</style>
+
+  <!-- Single-file build. MediaPipe runtime and model are loaded from their pinned public CDNs when tracking starts. -->
+</head>
+<body>
+<svg class="ag-filter-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <filter id="ag-liquid-refraction" x="-18%" y="-18%" width="136%" height="136%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.011 0.017" numOctaves="2" seed="11" result="ag-glass-noise"/>
+  <feDisplacementMap in="SourceGraphic" in2="ag-glass-noise" scale="13" xChannelSelector="R" yChannelSelector="G"/>
+ </filter>
+</svg>
+<script>
+(() => {
+  // SVG displacement inside backdrop-filter is currently implemented by Chromium;
+  // keep the polished frosted-glass fallback for WebKit/Safari and other engines.
+  const chromiumEngine = /(?:Chrome|Chromium|Edg|OPR|Brave)\//.test(navigator.userAgent);
+  const supportsFilter = window.CSS && CSS.supports('backdrop-filter', 'url(#ag-liquid-refraction) blur(2px)');
+  if (chromiumEngine && supportsFilter) document.documentElement.classList.add('ag-refraction');
+})();
+</script>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="app">
+<aside class="sidebar">
+ <a class="brand" href="#home" aria-label="Aarambh Gaze home" data-go="home">
+  <svg class="brandmark" viewBox="0 0 44 36" role="img" aria-label="Aarambh Gaze mark">
+   <path d="M3.5 18C8.2 10.9 14.4 7.3 22 7.3S35.8 10.9 40.5 18C35.8 25.1 29.6 28.7 22 28.7S8.2 25.1 3.5 18Z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+   <circle cx="22" cy="18" r="5.1" fill="none" stroke="currentColor" stroke-width="1.55"/>
+   <circle cx="22" cy="18" r="1.55" fill="currentColor"/>
+  </svg>
+  <span class="brandword">Aarambh <em>Gaze</em></span>
+ </a>
+ <div class="navlabel">Navigate</div>
+ <nav class="nav" aria-label="Workspace">
+  <button class="active" data-view="home"><span class="navicon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m2.8 9 7.2-6 7.2 6v7.4a.9.9 0 0 1-.9.9h-4.3v-5.1H7.9v5.1H3.7a.9.9 0 0 1-.9-.9Z"/></svg></span>Overview</button>
+  <button data-view="tracking"><span class="navicon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M1.8 10s2.9-5.1 8.2-5.1 8.2 5.1 8.2 5.1-2.9 5.1-8.2 5.1S1.8 10 1.8 10Z"/><circle cx="10" cy="10" r="2.5"/></svg></span>Live tracking</button>
+  <button data-view="calibration"><span class="navicon" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="5.8"/><circle cx="10" cy="10" r="1.7"/><path d="M10 1.7v2.1M10 16.2v2.1M1.7 10h2.1m12.4 0h2.1"/></svg></span>Calibration</button>
+  <button data-view="keyboard"><span class="navicon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="12" rx="1.8"/><path d="M5 7h.1M8.2 7h.1m3.2 0h.1m3.2 0h.1M5 10h.1m3.2 0h.1m3.2 0h.1m3.2 0h.1M6.6 13h6.8"/></svg></span>Keyboard</button>
+  <button data-view="settings"><span class="navicon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M8 2.4h4l.5 2a6.1 6.1 0 0 1 1.4.8l1.9-.6 2 3.5-1.4 1.5v1.6l1.4 1.5-2 3.5-1.9-.6a6.1 6.1 0 0 1-1.4.8l-.5 2H8l-.5-2a6.1 6.1 0 0 1-1.4-.8l-1.9.6-2-3.5 1.4-1.5V9.6L2.2 8.1l2-3.5 1.9.6a6.1 6.1 0 0 1 1.4-.8Z"/><circle cx="10" cy="10.4" r="2.4"/></svg></span>Settings</button>
+ </nav>
+ <div class="sidefoot"><div class="privacyicon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 1.8 16.2 4v4.2c0 4.1-2.4 7.4-6.2 9.9-3.8-2.5-6.2-5.8-6.2-9.9V4Z"/><path d="m7.1 9.8 1.9 1.9 4-4.1"/></svg></div><b>Privacy by design</b><p>Camera frames are processed locally in this browser. The camera feed is not recorded or uploaded by this app. The tracking model is downloaded from its provider.</p></div>
+</aside>
+<main id="main-content" tabindex="-1">
+ <header class="topbar"><div class="crumb">AARAMBH / <b id="crumb">OVERVIEW</b></div><div class="statuspill" id="topstatus"><i class="statusdot"></i><span>CAMERA OFFLINE</span></div></header>
+ <section class="view active" id="home">
+  <div class="hero"><div><div class="eyebrow">ACCESSIBILITY · HUMAN-CENTRED TECHNOLOGY</div><h1>Your eyes.<br>Your <em>world.</em></h1><p class="lead">Aarambh Gaze explores a more independent way to interact with a computer — using webcam-based gaze estimation and intentional facial gestures.</p><div class="actions"><button class="btn primary" id="start-home">◎ &nbsp; Start eye tracking</button><button class="btn secondary" data-go="calibration">Set up calibration ↗</button></div></div><div class="heroart" aria-label="Illustration of an adaptive personal calibration grid"><div class="field" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="field-index">ADAPTIVE CALIBRATION / 9–25</span><span class="field-label">EYE-RELATIVE INPUT · LOCAL PROCESSING</span></div></div>
+  <div class="metrics"><div class="metric glass"><span>TRACKING</span><b id="mtracking">Standby</b><small id="mtracksub">Camera disconnected</small></div><div class="metric glass"><span>CALIBRATION</span><b id="mcal">Required</b><small>Adaptive 9–25 point mapping · per session</small></div><div class="metric glass"><span>SESSION</span><b id="mtime">00:00</b><small>Current session</small></div><div class="metric glass"><span>WINK CLICKS</span><b id="mclicks">0</b><small>Intentional right-eye winks</small></div></div>
+  <div class="sectionhead"><div><div class="kicker">THE EXPERIENCE</div><h2>Designed around you.</h2></div></div>
+  <div class="cards"><button type="button" class="card" data-go="tracking"><b>◎ &nbsp; Eye-relative tracking</b><p>Uses iris position relative to each eye's own geometry as the cursor signal.</p></button><button type="button" class="card" data-go="calibration"><b>⌖ &nbsp; Personal calibration</b><p>Starts with 9 screen positions and adds points only when the scan needs a more detailed map.</p></button><button type="button" class="card" data-go="keyboard"><b>⌨ &nbsp; Accessible communication</b><p>Compose text with a large on-screen keyboard and gaze-based selection.</p></button></div>
+ </section>
+ <section class="view" id="tracking">
+  <div class="page"><div class="eyebrow">REAL-TIME COMPUTER VISION</div><h1>Live <em>tracking.</em></h1><p>The pointer is estimated from both irises relative to each eye's own corners and eyelids. A personalised model maps those measurements to the screen; temporal filtering reduces jitter. Keep your head comfortably steady for the most consistent result.</p><div class="actions"><button class="btn primary" id="camera-toggle">Start camera</button><button class="btn secondary" data-go="calibration">Calibrate ↗</button><button class="btn secondary" id="wink-arm" disabled>Enable wink clicks</button></div></div>
+  <div class="trackgrid">
+   <article class="panel glass"><div class="panelhead"><div><div class="tiny">LIVE CAMERA FEED</div><b>Eye landmark visualisation</b></div><span class="statuspill" id="camstate">OFFLINE</span></div><div class="camera" id="camera"><video id="video" playsinline muted aria-label="Live mirrored camera preview"></video><canvas id="overlaycanvas" aria-hidden="true"></canvas><div class="placeholder"><strong>◎ &nbsp; Camera preview</strong><span>Start tracking and allow camera access</span></div></div><div class="camfoot"><span id="cammsg">Camera is not active.</span><span id="fps">0 FPS</span></div></article>
+   <article class="panel glass"><div class="panelhead"><div><div class="tiny">TRACKING SIGNALS</div><b>Live diagnostics</b></div><span class="statuspill" id="facestate">SEARCHING</span></div><div class="stats"><div class="stat"><span>EYE SIGNAL</span><b id="quality">—</b><small id="qualitysub">Waiting for face</small></div><div class="stat"><span>FRAME RATE</span><b id="fpsvalue">0</b><small>Processed frames / sec</small></div><div class="stat"><span>YOUR RIGHT EYE</span><b id="rstate">—</b><small>Wink input eye</small></div><div class="stat"><span>OTHER EYE</span><b id="lstate">—</b><small>Must remain open</small></div></div><div class="statuslist"><div class="statusrow"><span>Eye-relative horizontal</span><b id="gx">—</b></div><div class="statusrow"><span>Eye-relative vertical</span><b id="gy">—</b></div><div class="statusrow"><span>Gaze mapping</span><b id="mapstate">Not calibrated</b></div><div class="statusrow"><span>Model fit estimate</span><b id="fitstate">—</b></div><div class="statusrow"><span>Eye signal status</span><b id="signalquality">—</b></div><div class="statusrow"><span>Wink click mode</span><b id="winkstate">OFF</b></div></div><div class="hint">Eye signal is a landmark-visibility heuristic, not a measured gaze-accuracy score. This browser page can interact with its own content, not other desktop apps.</div></article>
+  </div>
+ </section>
+ <section class="view" id="calibration">
+  <div class="page"><div class="eyebrow">PERSONALISED GAZE MAPPING</div><h1>Calibrate your <em>gaze.</em></h1><p>Follow the targets using your eyes. Calibration starts with 9 points, then automatically expands to 15 or 25 if the scan needs more detail. A fresh calibration runs every time you start the camera.</p><div class="actions"><button class="btn primary" id="calibrate">Begin adaptive calibration</button><button class="btn secondary" id="resetcal">Reset calibration</button></div></div>
+  <div class="trackgrid"><article class="panel glass"><div class="panelhead"><b id="calheading">Personal calibration</b><span class="statuspill" id="calstate">NOT STARTED</span></div><div class="calbox"><div class="calcenter"><b id="calmessage">Ready when you are</b><span id="calhint">Start the camera before calibrating.</span></div></div><div class="calcontrols"><span id="calcount">0 of 9 targets captured</span><span>Look at each target until it advances</span></div></article><article class="panel glass"><div class="panelhead"><b>For the best result</b></div><div class="hint">Place the camera close to eye level. Use soft, even light from the front. Keep your face comfortably centred and avoid moving your head between targets. Wear your usual glasses if you normally use them.</div><div class="hint"><b>What the calibration does</b><br>It begins with 9 screen locations, then adds 6 or 16 points when model-fit checks suggest a more detailed scan may help. Unstable samples are filtered before fitting the mapping. The model uses both eyes' iris positions relative to their own eye geometry.</div><div class="hint"><b>When to recalibrate</b><br>Recalibrate after changing the camera angle, seating position, lighting, browser window shape or display setup. A webcam estimates gaze; it is not equivalent to a dedicated infrared eye tracker.</div></article></div>
+ </section>
+ <section class="view" id="keyboard">
+  <div class="page"><div class="eyebrow">COMMUNICATION WITHOUT A PHYSICAL KEYBOARD</div><h1>Words at a <em>glance.</em></h1><p>Look towards a key and activate it with a deliberate right-eye wink after enabling wink clicks. Mouse, touch and physical keyboard also work.</p></div>
+  <article class="keyboard glass"><div class="panelhead"><b>Your message</b><button class="btn secondary" id="cleartext" type="button">Clear</button></div><label class="sr-only" for="message">Message to compose</label><textarea class="composer" id="message" rows="3" aria-label="Message to compose" placeholder="Type a message here…"></textarea><div class="keys" id="keys"></div><div class="calcontrols"><span>Gaze + wink, mouse, touch or physical keyboard</span><button class="btn primary" id="speak">Speak message ↗</button></div></article>
+ </section>
+ <section class="view" id="settings">
+  <div class="page"><div class="eyebrow">PERSONALISE YOUR EXPERIENCE</div><h1>Made for <em>you.</em></h1><p>Fine-tune pointer stability and wink recognition. Changes apply immediately.</p></div>
+  <div class="settings"><article class="setting glass"><div class="kicker">GAZE CONTROL</div><h3>Pointer smoothing</h3><p>Higher values make the pointer steadier but add a little delay.</p><div class="range"><input id="smooth" aria-label="Pointer smoothing" type="range" min="0" max="90" value="55"><b id="smoothval">55%</b></div><h3>Pointer sensitivity</h3><p>Adjust how strongly eye movement changes pointer position.</p><div class="range"><input id="sensitivity" aria-label="Pointer sensitivity" type="range" min="70" max="150" value="100"><b id="sensitivityval">100%</b></div></article><article class="setting glass"><div class="kicker">RIGHT-EYE WINK</div><h3>Wink sensitivity</h3><p>Right eye closes while the other eye remains open. Reopening both eyes rearms the next click.</p><div class="range"><input id="winkratio" aria-label="Right-eye wink sensitivity" type="range" min="40" max="78" value="62"><b id="winkval">62%</b></div><h3>Visual feedback</h3><label style="font-size:10px"><input id="feedback" type="checkbox" checked> Show a confirmation when a wink is detected</label></article></div>
+  <div class="hint" style="margin-top:13px"><b>Important:</b> This browser version controls the pointer and clicks only inside its webpage. Full macOS desktop control requires a separately installed native app and accessibility permissions.</div>
+ </section>
+ <footer><span>© AARAMBH GAZE · FESTIVAL OF HOPE 2026</span><span>A PROTOTYPE FOR ACCESSIBLE INTERACTION</span></footer>
+</main>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="overlay" id="caloverlay" role="dialog" aria-modal="true" aria-labelledby="ovtitle" aria-describedby="ovsub"><div class="target" id="target"></div><div class="overlaytext"><b id="ovtitle">Look at the target</b><p id="ovsub">Move only your eyes. Keep your head comfortably still.</p><div class="progress" aria-hidden="true"><i id="ovprogress"></i></div></div><button class="btn secondary cancelcal" id="cancelcal" type="button">Cancel calibration</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script type="module">
+let FaceLandmarker = null;
+let FilesetResolver = null;
+const MEDIAPIPE_MODULE = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+
+const $=id=>document.getElementById(id);
+const LEGACY_CAL_KEY='aarambh-gaze-calibration-v4';
+const S={
+ task:null,vision:null,modelPromise:null,delegate:null,stream:null,running:false,starting:false,recovering:false,recoveryFailed:false,
+ raf:0,frameScheduler:'raf',lastVideoTime:-1,frameId:0,frameErrors:0,data:null,model:null,calibrated:false,
+ smooth:null,filters:null,pointerHistory:[],frameCount:0,fpsAt:0,started:0,timer:0,clicks:0,
+ armed:false,calibrating:false,hover:null,lastGoodTime:0,lastMoveTime:0,
+ winkStart:0,winkLatch:false,lastWink:0,winkReady:false,openSince:0,
+ baseR:.27,baseL:.27,baselineSamplesR:[],baselineSamplesL:[],baselineStarted:0,baselinesReady:false,
+ calibrationCount:0,calibrationViewport:null,resizeTimer:0,
+ settings:{smooth:.55,sensitivity:1,ratio:.62,feedback:true},
+ cancelCalibration:false
+};
+
+// MediaPipe Face Landmarker iris indices. Eye-relative coordinates are measured
+// in each eye's local horizontal/vertical coordinate frame.
+const RIGHT_EYE={a:33,b:133,upper:[159,158],lower:[145,153],iris:468};
+const LEFT_EYE={a:263,b:362,upper:[386,385],lower:[374,380],iris:473};
+// Adaptive calibration uses nested grids. A strong first scan needs only 9
+// points; medium scans add 6 points (15 total); difficult scans add 10 more
+// (25 total). The same screen locations are reused across stages.
+const GRID_X=[.08,.29,.5,.71,.92],GRID_Y=[.18,.34,.5,.66,.82];
+const makeGridPoints=(columns,rows)=>rows.flatMap((row,rowIndex)=>
+ (rowIndex%2?[...columns].reverse():columns).map(column=>[GRID_X[column],GRID_Y[row]])
+);
+const BASE_POINTS=makeGridPoints([0,2,4],[0,2,4]);
+const EXTRA_15_POINTS=makeGridPoints([1,3],[0,2,4]);
+const EXTRA_25_POINTS=makeGridPoints([0,1,2,3,4],[1,3]);
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+function note(message){
+ const element=$('toast');element.textContent=message;element.classList.add('show');
+ clearTimeout(note.timer);note.timer=setTimeout(()=>element.classList.remove('show'),3000);
+}
+function go(view){
+ document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id===view));
+ document.querySelectorAll('.nav button').forEach(el=>{const active=el.dataset.view===view;el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
+ $('crumb').textContent=view.toUpperCase();
+}
+document.querySelectorAll('.nav button').forEach(button=>button.addEventListener('click',()=>go(button.dataset.view)));
+document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>go(button.dataset.go)));
+$('start-home').addEventListener('click',()=>{go('tracking');start()});
+$('camera-toggle').addEventListener('click',()=>S.running?stop():start());
+$('calibrate').addEventListener('click',calibrate);
+$('resetcal').addEventListener('click',resetCalibration);
+$('wink-arm').addEventListener('click',toggleWink);
+$('cancelcal').addEventListener('click',()=>{if(S.calibrating){S.cancelCalibration=true;note('Cancelling calibration…')}});
+
+function resetCalibration(){
+ try{localStorage.removeItem(LEGACY_CAL_KEY)}catch(error){console.warn('Could not clear old saved calibration',error)}
+ S.calibrated=false;S.model=null;S.smooth=null;S.filters=null;S.pointerHistory=[];S.calibrationCount=0;S.armed=false;
+ $('mcal').textContent='Required';$('mapstate').textContent='Not calibrated';$('fitstate').textContent='—';
+ $('calstate').textContent='NOT STARTED';$('calheading').textContent='Personal calibration';$('calmessage').textContent='Ready when you are';
+ $('calhint').textContent='Start the camera before calibrating.';$('calcount').textContent='0 of 9 targets captured';
+ $('wink-arm').disabled=true;$('wink-arm').textContent='Enable wink clicks';$('wink-arm').setAttribute('aria-pressed','false');$('wink-arm').classList.remove('primary');$('wink-arm').classList.add('secondary');$('winkstate').textContent='OFF';
+ note('Calibration reset.');
+}
+function toggleWink(){
+ if(!S.calibrated)return note('Complete calibration first.');
+ if(!S.running)return note('Start the camera first.');
+ S.armed=!S.armed;$('wink-arm').textContent=S.armed?'Disable wink clicks':'Enable wink clicks';$('wink-arm').setAttribute('aria-pressed',String(S.armed));
+ $('wink-arm').classList.toggle('primary',S.armed);$('wink-arm').classList.toggle('secondary',!S.armed);
+ $('winkstate').textContent=S.armed?'ARMED':'OFF';
+ note(S.armed?'Wink clicks armed for this webpage. Press Escape to disable.':'Wink clicks disabled.');
+}
+
+function avg(points){return{x:points.reduce((sum,p)=>sum+p.x,0)/points.length,y:points.reduce((sum,p)=>sum+p.y,0)/points.length}}
+function sub(a,b){return{x:a.x-b.x,y:a.y-b.y}}
+function dot(a,b){return a.x*b.x+a.y*b.y}
+function magnitude(point){return Math.hypot(point.x,point.y)}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function median(values){const sorted=[...values].sort((a,b)=>a-b),middle=sorted.length>>1;return sorted.length%2?sorted[middle]:(sorted[middle-1]+sorted[middle])/2}
+
+function feature(landmarks,eye){
+ const a=landmarks[eye.a],b=landmarks[eye.b],iris=landmarks[eye.iris];
+ const top=avg(eye.upper.map(index=>landmarks[index]));
+ const bottom=avg(eye.lower.map(index=>landmarks[index]));
+ const axis=sub(b,a),width=magnitude(axis),lid=sub(bottom,top),height=magnitude(lid);
+ if(width<1e-5||height<1e-5)return null;
+ const horizontal={x:axis.x/width,y:axis.y/width};
+ const vertical={x:lid.x/height,y:lid.y/height};
+ const center={x:(top.x+bottom.x)/2,y:(top.y+bottom.y)/2};
+ return{
+  x:dot(sub(iris,a),horizontal)/width,
+  y:dot(sub(iris,center),vertical)/height,
+  a,b,top,bottom,iris,width,height,center
+ };
+}
+function ear(landmarks,eye){
+ const width=dist(landmarks[eye.a],landmarks[eye.b]);
+ if(width<1e-6)return 0;
+ return eye.upper.reduce((sum,index,i)=>sum+dist(landmarks[index],landmarks[eye.lower[i]]),0)/eye.upper.length/width;
+}
+function read(landmarks){
+ if(!landmarks||landmarks.length<478)return null;
+ const right=feature(landmarks,RIGHT_EYE),left=feature(landmarks,LEFT_EYE);
+ if(!right||!left)return null;
+ const features=[right.x,right.y,left.x,left.y];
+ const earR=ear(landmarks,RIGHT_EYE),earL=ear(landmarks,LEFT_EYE);
+ const sizeScore=Math.max(0,Math.min(1,Math.min(right.width,left.width)/.055*1.1));
+ const openRatio=Math.min(right.height/right.width,left.height/left.width);
+ const openScore=Math.max(0,Math.min(1,(openRatio-.045)/.14));
+ const inside=[right,left].every(eye=>eye.x>-.18&&eye.x<1.18&&Math.abs(eye.y)<1.0);
+ const quality=Math.max(0,Math.min(1,sizeScore*(.55+.45*openScore)*(inside?1:.55)));
+ // A small pose signature is used only to discard calibration frames captured
+ // while the head shifts. It is NOT used as the gaze-control signal.
+ const midpoint=avg([right.center,left.center]);
+ const interocular=dist(right.center,left.center);
+ const roll=Math.atan2(left.center.y-right.center.y,left.center.x-right.center.x);
+ const pose=[midpoint.x,midpoint.y,interocular,roll,Math.log(right.width/left.width)];
+ return{right,left,features,pose,earR,earL,quality};
+}
+
+const MEDIAPIPE_VERSION='0.10.14';
+const MEDIAPIPE_CDNS=[
+ `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_VERSION}`,
+ `https://unpkg.com/@mediapipe/tasks-vision@${MEDIAPIPE_VERSION}`
+];
+const FACE_MODEL_URLS=[
+ 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
+ 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task'
+];
+
+async function createLandmarker(vision,preferred='GPU'){
+ const delegates=preferred==='GPU'?['GPU','CPU']:['CPU'];
+ let lastError=null;
+ for(const modelAssetPath of FACE_MODEL_URLS){
+  for(const delegate of delegates){
+   try{
+    const task=await FaceLandmarker.createFromOptions(vision,{
+     baseOptions:{modelAssetPath,delegate},
+     runningMode:'VIDEO',numFaces:1,
+     minFaceDetectionConfidence:.55,
+     minFacePresenceConfidence:.55,
+     minTrackingConfidence:.55,
+     outputFaceBlendshapes:false
+    });
+    S.delegate=delegate;
+    return task;
+   }catch(error){
+    lastError=error;
+    console.warn(`MediaPipe ${delegate} initialisation failed for model URL ${modelAssetPath}.`,error);
+   }
+  }
+ }
+ throw lastError||new Error('MediaPipe could not initialise.');
+}
+
+async function loadModel(){
+ if(S.task)return S.task;
+ if(S.modelPromise)return S.modelPromise;
+ S.modelPromise=(async()=>{
+  let lastError=null;
+  for(const cdn of MEDIAPIPE_CDNS){
+   try{
+    if(!FaceLandmarker||!FilesetResolver){
+     const module=await import(`${cdn}/vision_bundle.mjs`);
+     FaceLandmarker=module.FaceLandmarker;
+     FilesetResolver=module.FilesetResolver;
+    }
+    if(!FaceLandmarker||!FilesetResolver)throw new Error('The MediaPipe browser module did not expose the expected classes.');
+    const vision=await FilesetResolver.forVisionTasks(`${cdn}/wasm`);
+    S.vision=vision;
+    S.task=await createLandmarker(vision,'GPU');
+    $('cammsg').textContent=`Tracking model ready · ${S.delegate} backend`;
+    return S.task;
+   }catch(error){
+    lastError=error;
+    console.warn(`MediaPipe load failed from ${cdn}; trying the next source.`,error);
+    try{S.task?.close?.()}catch{}
+    S.task=null;
+   }
+  }
+  const detail=lastError?.message?` Details: ${lastError.message}`:'';
+  throw new Error('The eye-tracking model could not load. Check your internet connection and make sure this network allows the MediaPipe CDN and Google model files.'+detail);
+ })();
+ try{return await S.modelPromise}
+ finally{S.modelPromise=null}
+}
+
+async function recoverWithCPU(){
+ if(S.recovering||!S.running||!S.vision||!FaceLandmarker)return;
+ S.recovering=true;
+ $('cammsg').textContent='Recovering the tracking engine…';
+ $('facestate').textContent='RECOVERING';
+ try{
+  const previous=S.task;
+  S.task=null;
+  try{previous?.close?.()}catch{}
+  S.task=await createLandmarker(S.vision,'CPU');
+  if(!S.running){try{S.task.close?.()}catch{}S.task=null;return;}
+  S.frameErrors=0;
+  S.lastVideoTime=-1;
+  S.data=null;
+  S.pointerHistory=[];S.filters=null;S.smooth=null;
+  note('Tracking recovered using compatibility mode.');
+  $('cammsg').textContent='Tracking engine recovered · CPU backend';
+ }catch(error){
+  console.error('CPU tracking recovery failed.',error);
+  S.recoveryFailed=true;S.frameErrors=0;
+  $('cammsg').textContent='Tracking could not recover. Stop the camera and try again.';
+  note('Tracking engine could not recover. Please restart the camera.');
+ }finally{
+  S.recovering=false;
+ }
+}
+
+async function start(){
+ if(S.running||S.starting)return;
+ S.starting=true;
+ S.calibrated=false;S.model=null;S.smooth=null;S.filters=null;S.pointerHistory=[];S.calibrationCount=0;S.calibrationViewport=null;S.armed=false;
+ $('mcal').textContent='Required';$('mapstate').textContent='Not calibrated';$('fitstate').textContent='—';
+ $('calstate').textContent='NOT STARTED';$('calheading').textContent='Personal calibration';
+ $('calmessage').textContent='Ready when you are';$('calhint').textContent='A fresh adaptive calibration starts with 9 points when the camera is ready.';$('calcount').textContent='0 of 9 targets captured';
+ $('wink-arm').disabled=true;$('winkstate').textContent='OFF';$('wink-arm').textContent='Enable wink clicks';
+ if(!navigator.mediaDevices?.getUserMedia){
+  S.starting=false;
+  note('Camera access needs a secure page. Open the GitHub Pages HTTPS link, not a downloaded HTML file.');
+  $('cammsg').textContent='Camera needs HTTPS or localhost.';
+  return;
+ }
+ $('camera-toggle').disabled=true;$('camera-toggle').textContent='Starting…';
+ $('cammsg').textContent='Requesting camera permission…';
+ try{
+  let stream;
+  try{
+   stream=await navigator.mediaDevices.getUserMedia({
+    audio:false,
+    video:{facingMode:{ideal:'user'},width:{ideal:960},height:{ideal:540},frameRate:{ideal:30,max:30}}
+   });
+  }catch(cameraError){
+   // Some built-in and USB cameras reject advanced constraints. Try their defaults.
+   if(cameraError.name==='OverconstrainedError'||cameraError.name==='ConstraintNotSatisfiedError'){
+    stream=await navigator.mediaDevices.getUserMedia({audio:false,video:true});
+   }else throw cameraError;
+  }
+  S.stream=stream;
+  const track=stream.getVideoTracks()[0];
+  if(track)track.addEventListener('ended',()=>{
+   if(S.running){note('Camera connection ended.');stop()}
+  });
+  const video=$('video');
+  video.srcObject=stream;
+  await new Promise((resolve,reject)=>{
+   if(video.readyState>=2&&video.videoWidth>0)return resolve();
+   const timeout=setTimeout(()=>reject(new Error('Camera did not deliver a video frame within 12 seconds. Check camera permission, close other apps using the camera, and try again.')),12000);
+   video.addEventListener('loadeddata',()=>{clearTimeout(timeout);resolve()},{once:true});
+   video.addEventListener('error',()=>{clearTimeout(timeout);reject(new Error('The camera video could not be opened.'))},{once:true});
+  });
+  await video.play();
+  $('camera').classList.add('hasvideo');video.classList.add('ready');
+  const canvas=$('overlaycanvas');canvas.width=video.videoWidth||960;canvas.height=video.videoHeight||540;
+  $('cammsg').textContent='Camera is live · loading eye-tracking model…';
+  await loadModel();
+  S.running=true;S.lastVideoTime=-1;S.data=null;S.frameId=0;S.frameErrors=0;S.recoveryFailed=false;
+  S.lastGoodTime=performance.now();S.lastMoveTime=0;S.pointerHistory=[];S.filters=null;S.smooth=null;
+  S.winkReady=false;S.openSince=0;S.winkStart=0;S.winkLatch=false;
+  S.started=Date.now();S.frameCount=0;S.fpsAt=performance.now();
+  resetEyeBaselines();
+  $('camera-toggle').disabled=false;$('camera-toggle').textContent='Stop camera';
+  $('camstate').textContent='LIVE';$('topstatus').classList.add('live');$('topstatus').querySelector('span').textContent='CAMERA LIVE';
+  $('mtracking').textContent='Active';$('mtracksub').textContent='Iris landmarks processing locally';
+  $('wink-arm').disabled=true;
+  S.timer=setInterval(updateTime,1000);scheduleTrackingFrame();
+  const settings=track?.getSettings?.()||{};
+  $('cammsg').textContent=`Camera ready · ${settings.width||video.videoWidth} × ${settings.height||video.videoHeight} · ${S.delegate||'tracking'} backend`;
+  note('Camera connected. A fresh calibration is starting.');
+  S.starting=false;
+  await wait(350);
+  if(S.running&&!S.calibrating){go('calibration');await calibrate();}
+ }catch(error){
+  console.error(error);
+  S.running=false;cancelTrackingFrame();clearInterval(S.timer);
+  S.stream?.getTracks().forEach(track=>track.stop());S.stream=null;
+  $('video').srcObject=null;$('video').classList.remove('ready');$('camera').classList.remove('hasvideo');
+  $('camera-toggle').disabled=false;$('camera-toggle').textContent='Start camera';
+  $('camstate').textContent='OFFLINE';$('topstatus').classList.remove('live');$('topstatus').querySelector('span').textContent='CAMERA OFFLINE';
+  $('mtracking').textContent='Standby';$('mtracksub').textContent='Camera disconnected';
+  $('cammsg').textContent=error.message||'Camera unavailable';
+  if(error.name==='NotAllowedError')note('Camera permission denied. Allow camera access in browser settings, then try again.');
+  else if(error.name==='NotFoundError')note('No camera was found. Connect or enable a webcam, then try again.');
+  else note(error.message||'Could not start camera.');
+ }finally{
+  S.starting=false;
+  $('camera-toggle').disabled=false;
+  if(!S.running)$('camera-toggle').textContent='Start camera';
+ }
+}
+
+function stop(){
+ if(S.calibrating)S.cancelCalibration=true;
+ S.running=false;cancelAnimationFrame(S.raf);
+ S.stream?.getTracks().forEach(track=>track.stop());S.stream=null;
+ $('video').srcObject=null;$('video').classList.remove('ready');$('camera').classList.remove('hasvideo');
+ const canvas=$('overlaycanvas');canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);
+ clearInterval(S.timer);S.timer=0;S.started=0;
+ $('camera-toggle').disabled=false;$('camera-toggle').textContent='Start camera';
+ $('camstate').textContent='OFFLINE';$('topstatus').classList.remove('live');$('topstatus').querySelector('span').textContent='CAMERA OFFLINE';
+ $('mtracking').textContent='Standby';$('mtracksub').textContent='Camera disconnected';$('cursor').classList.remove('show');
+ if(S.hover){S.hover.classList.remove('gazehover');S.hover=null}
+ S.data=null;S.frameErrors=0;S.armed=false;S.winkReady=false;S.openSince=0;S.winkStart=0;S.winkLatch=false;
+ S.calibrated=false;S.model=null;S.smooth=null;S.filters=null;S.pointerHistory=[];
+ $('mcal').textContent='Required';$('mapstate').textContent='Not calibrated';$('fitstate').textContent='—';
+ $('calstate').textContent='NOT STARTED';$('calcount').textContent='0 of 9 targets captured';
+ $('wink-arm').disabled=true;$('wink-arm').textContent='Enable wink clicks';$('wink-arm').setAttribute('aria-pressed','false');$('wink-arm').classList.remove('primary');$('wink-arm').classList.add('secondary');$('winkstate').textContent='OFF';
+ note('Eye tracking stopped.');
+}
+
+function draw(landmarkData){
+ const canvas=$('overlaycanvas'),ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);
+ for(const eye of [landmarkData.right,landmarkData.left]){
+  const point=value=>({x:value.x*canvas.width,y:value.y*canvas.height});
+  const a=point(eye.a),b=point(eye.b),top=point(eye.top),bottom=point(eye.bottom),iris=point(eye.iris);
+  ctx.strokeStyle='#d8eaffcc';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(top.x,top.y);ctx.lineTo(b.x,b.y);ctx.lineTo(bottom.x,bottom.y);ctx.closePath();ctx.stroke();
+  ctx.beginPath();ctx.arc(iris.x,iris.y,Math.max(6,canvas.width*.008),0,Math.PI*2);ctx.strokeStyle='#acd2fa';ctx.stroke();
+  ctx.beginPath();ctx.arc(iris.x,iris.y,Math.max(2,canvas.width*.003),0,Math.PI*2);ctx.fillStyle='white';ctx.fill();
+ }
+}
+function lost(now=performance.now()){
+ S.data=null;S.winkStart=0;S.winkReady=false;S.openSince=0;S.winkLatch=false;
+ $('facestate').textContent='FACE NOT FOUND';$('quality').textContent='—';$('qualitysub').textContent='Move into camera view';
+ $('rstate').textContent='—';$('lstate').textContent='—';$('gx').textContent='—';$('gy').textContent='—';
+ if(now-S.lastGoodTime>550){
+  $('signalquality').textContent='REACQUIRING';
+  $('cursor').classList.remove('show');S.pointerHistory=[];S.filters=null;S.smooth=null;
+ }
+ const canvas=$('overlaycanvas');canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);
+}
+function scheduleTrackingFrame(){
+ if(!S.running)return;
+ const video=$('video');
+ if(typeof video.requestVideoFrameCallback==='function'){
+  S.frameScheduler='video';
+  S.raf=video.requestVideoFrameCallback(timestamp=>frame(timestamp));
+ }else{
+  S.frameScheduler='raf';
+  S.raf=requestAnimationFrame(frame);
+ }
+}
+function cancelTrackingFrame(){
+ if(!S.raf)return;
+ const video=$('video');
+ if(S.frameScheduler==='video'&&typeof video.cancelVideoFrameCallback==='function')video.cancelVideoFrameCallback(S.raf);
+ else cancelAnimationFrame(S.raf);
+ S.raf=0;
+}
+function frame(now){
+ if(!S.running)return;
+ if(S.recovering){scheduleTrackingFrame();return;}
+ const video=$('video');
+ if(video.readyState>=2&&(S.frameScheduler==='video'||video.currentTime!==S.lastVideoTime)){
+  S.lastVideoTime=video.currentTime;S.frameCount++;
+  try{
+   if(!S.task)throw new Error('Tracking model is not ready.');
+   const result=S.task.detectForVideo(video,now),landmarks=result.faceLandmarks?.[0];
+   S.frameErrors=0;S.frameId++;
+   if(landmarks){
+    const data=read(landmarks);
+    if(data){
+     data.frameId=S.frameId;data.time=now;S.data=data;S.lastGoodTime=now;
+     draw(data);updateUI(data);updateBaselines(data,now);detectWink(data,now);
+     const eyesOpen=eyesAreOpen(data,.70);
+     if(S.calibrated&&!S.calibrating&&data.quality>=.43&&eyesOpen){move(data.features,now)}
+     else if(S.calibrated&&!S.calibrating){
+      $('signalquality').textContent=data.quality<.43?'LOW · MOVE CLOSER / ADD LIGHT':'EYES CLOSED';
+      if(now-S.lastMoveTime>650){$('cursor').classList.remove('show');S.pointerHistory=[];S.filters=null;S.smooth=null}
+     }
+    }else lost(now);
+   }else lost(now);
+  }catch(error){
+   S.frameErrors++;
+   if(S.frameErrors===1)console.warn('Landmark processing error; retrying.',error);
+   lost(now);
+   if(S.frameErrors>=3&&!S.recoveryFailed)void recoverWithCPU();
+   else if(S.recoveryFailed)$('signalquality').textContent='TRACKING PAUSED';
+  }
+ }
+ if(now-S.fpsAt>=1000){
+  const fps=Math.round(S.frameCount*1000/(now-S.fpsAt));S.frameCount=0;S.fpsAt=now;
+  $('fps').textContent=fps+' FPS';$('fpsvalue').textContent=fps;
+ }
+ scheduleTrackingFrame();
+}
+function updateUI(data){
+ $('facestate').textContent='FACE TRACKED';$('quality').textContent=Math.round(data.quality*100)+'%';
+ $('qualitysub').textContent=data.quality>.76?'Clear eye landmarks':data.quality>.52?'Usable signal · keep eyes visible':'Weak signal · adjust lighting';
+ $('rstate').textContent=data.earR<S.baseR*.65?'CLOSED':'OPEN';$('lstate').textContent=data.earL<S.baseL*.65?'CLOSED':'OPEN';
+ $('gx').textContent=`R ${data.features[0].toFixed(3)} · L ${data.features[2].toFixed(3)}`;
+ $('gy').textContent=`R ${data.features[1].toFixed(3)} · L ${data.features[3].toFixed(3)}`;
+ $('mapstate').textContent=S.calibrated?'Personal map active':'Not calibrated';
+ $('signalquality').textContent=data.quality>.78?'STRONG':data.quality>.62?'GOOD':data.quality>.43?'FAIR':'LOW';
+ $('cammsg').textContent=data.quality>.62?'Both eye landmarks are being tracked locally.':'Signal is weak; improve front lighting or camera position.';
+}
+function percentile(values,p=.8){
+ if(!values.length)return null;
+ const sorted=[...values].sort((a,b)=>a-b);
+ return sorted[Math.min(sorted.length-1,Math.max(0,Math.round((sorted.length-1)*p)))];
+}
+function resetEyeBaselines(){
+ S.baseR=.27;S.baseL=.27;
+ S.baselineSamplesR=[];S.baselineSamplesL=[];
+ S.baselineStarted=performance.now();S.baselinesReady=false;
+}
+function eyesAreOpen(data,factor=.70){
+ return data.earR>S.baseR*factor&&data.earL>S.baseL*factor;
+}
+function updateBaselines(data,now){
+ if(!S.baselinesReady){
+  if(data.quality>=.40&&data.earR>.065&&data.earR<.62&&data.earL>.065&&data.earL<.62){
+   S.baselineSamplesR.push(data.earR);S.baselineSamplesL.push(data.earL);
+   if(S.baselineSamplesR.length>90){S.baselineSamplesR.shift();S.baselineSamplesL.shift()}
+  }
+  const enough=S.baselineSamplesR.length>=24;
+  const timedOut=now-S.baselineStarted>3000&&S.baselineSamplesR.length>=8;
+  if(enough||timedOut){
+   // The upper percentile resists occasional blinks while learning each person's
+   // natural eye opening ratio from the actual webcam, rather than assuming .27.
+   S.baseR=Math.max(.11,Math.min(.52,percentile(S.baselineSamplesR,.82)??.27));
+   S.baseL=Math.max(.11,Math.min(.52,percentile(S.baselineSamplesL,.82)??.27));
+   S.baselinesReady=true;
+   $('qualitysub').textContent='Eye baseline measured · ready';
+  }
+  return;
+ }
+ // Slow adaptation only while both eyes are comfortably open; do not learn a wink.
+ if(eyesAreOpen(data,.78)&&data.quality>.62){
+  if(data.earR<S.baseR*1.35)S.baseR=S.baseR*.997+data.earR*.003;
+  if(data.earL<S.baseL*1.35)S.baseL=S.baseL*.997+data.earL*.003;
+ }
+}
+function detectWink(data,now){
+ if(!S.baselinesReady)return;
+ const bothOpen=data.earR>S.baseR*.82&&data.earL>S.baseL*.82;
+ if(bothOpen){
+  if(!S.openSince)S.openSince=now;
+  if(now-S.openSince>350)S.winkReady=true;
+  S.winkStart=0;S.winkLatch=false;
+  return;
+ }
+ S.openSince=0;
+ const rightClosed=data.earR<S.baseR*S.settings.ratio;
+ const leftOpen=data.earL>S.baseL*.76;
+ if(rightClosed&&leftOpen&&data.quality>.52&&S.winkReady){
+  if(!S.winkStart)S.winkStart=now;
+  if(!S.winkLatch&&now-S.winkStart>=165&&now-S.lastWink>850){
+   S.winkLatch=true;S.lastWink=now;S.winkReady=false;
+   if(S.settings.feedback)note(S.armed?'Right-eye wink · click':'Right-eye wink detected');
+   if(S.armed&&S.calibrated)clickAtGaze();
+  }
+ }else{
+  S.winkStart=0;
+ }
+}
+function clickAtGaze(){
+ if(!S.smooth)return;
+ const x=S.smooth.x*innerWidth,y=S.smooth.y*innerHeight;
+ const element=document.elementFromPoint(x,y)?.closest('button,a,input,textarea,select,label,[role="button"],[data-go]');
+ if(!element||element.disabled||element.getAttribute('aria-disabled')==='true')return;
+ $('cursor').classList.add('click');setTimeout(()=>$('cursor').classList.remove('click'),150);
+ if(/^(INPUT|TEXTAREA|SELECT)$/.test(element.tagName))element.focus();
+ element.click();S.clicks++;$('mclicks').textContent=S.clicks;
+}
+
+// Gaussian RBF kernel ridge regression. Hyperparameters are selected using
+// leave-one-out cross-validation rather than a fixed hand-picked kernel width.
+function standardise(features,mean,std){return features.map((value,index)=>Math.max(-4,Math.min(4,(value-mean[index])/std[index])))}
+function kernel(a,b,sigma){let squared=0;for(let i=0;i<a.length;i++)squared+=(a[i]-b[i])**2;return Math.exp(-squared/(2*sigma*sigma))}
+function solve(matrix,values){
+ const n=values.length,augmented=matrix.map((row,index)=>[...row,values[index]]);
+ for(let column=0;column<n;column++){
+  let pivot=column;
+  for(let row=column+1;row<n;row++)if(Math.abs(augmented[row][column])>Math.abs(augmented[pivot][column]))pivot=row;
+  if(Math.abs(augmented[pivot][column])<1e-11)throw new Error('The calibration model was numerically unstable. Please recalibrate.');
+  [augmented[column],augmented[pivot]]=[augmented[pivot],augmented[column]];
+  const divisor=augmented[column][column];
+  for(let j=column;j<=n;j++)augmented[column][j]/=divisor;
+  for(let row=0;row<n;row++)if(row!==column){
+   const factor=augmented[row][column];
+   for(let j=column;j<=n;j++)augmented[row][j]-=factor*augmented[column][j];
+  }
+ }
+ return augmented.map(row=>row[n]);
+}
+function fit(samples){
+ const n=samples.length;if(n<9||n>25)throw new Error('The adaptive calibration needs between 9 and 25 targets. Please recalibrate.');
+ const mean=Array(4).fill(0),std=Array(4).fill(0);
+ for(const sample of samples)for(let j=0;j<4;j++)mean[j]+=sample.f[j]/n;
+ for(const sample of samples)for(let j=0;j<4;j++)std[j]+=(sample.f[j]-mean[j])**2/n;
+ for(let j=0;j<4;j++)std[j]=Math.max(.035,Math.sqrt(std[j]));
+ const anchors=samples.map(sample=>standardise(sample.f,mean,std)),nearest=[];
+ for(let i=0;i<n;i++){
+  let best=Infinity;
+  for(let j=0;j<n;j++)if(i!==j){
+   const distance=Math.sqrt(anchors[i].reduce((sum,value,k)=>sum+(value-anchors[j][k])**2,0));
+   if(distance>1e-7&&distance<best)best=distance;
+  }
+  if(Number.isFinite(best))nearest.push(best);
+ }
+ const baseSigma=Math.max(.25,median(nearest));
+ const sigmaMultipliers=[.65,.85,1.05,1.3,1.65,2.05,2.55];
+ const regularisers=[.002,.006,.015,.035,.075,.14,.24];
+ const targetsX=samples.map(sample=>sample.t[0]),targetsY=samples.map(sample=>sample.t[1]);
+ let bestModel=null,bestError=Infinity;
+ for(const multiplier of sigmaMultipliers){
+  const sigma=Math.max(.25,Math.min(3.5,baseSigma*multiplier));
+  for(const regularisation of regularisers){
+   const matrix=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>kernel(anchors[i],anchors[j],sigma)+(i===j?regularisation:0)));
+   let weightsX,weightsY;
+   try{weightsX=solve(matrix,targetsX);weightsY=solve(matrix,targetsY)}catch(error){continue}
+   // For kernel ridge regression, LOO residual_i = alpha_i / inverse(A)_ii.
+   let sumSquared=0,valid=true;
+   for(let i=0;i<n;i++){
+    const basis=Array(n).fill(0);basis[i]=1;
+    let inverseColumn;
+    try{inverseColumn=solve(matrix,basis)}catch(error){valid=false;break}
+    const diagonal=inverseColumn[i];
+    if(!Number.isFinite(diagonal)||Math.abs(diagonal)<1e-10){valid=false;break}
+    const errorX=weightsX[i]/diagonal,errorY=weightsY[i]/diagonal;
+    sumSquared+=(errorX*errorX+errorY*errorY)/2;
+   }
+   if(!valid)continue;
+   const cvError=Math.sqrt(sumSquared/n);
+   if(cvError<bestError){bestError=cvError;bestModel={type:'rbf-v5',anchors,weightsX,weightsY,mean,std,sigma,regularisation,looError:cvError}}
+  }
+ }
+ if(!bestModel)throw new Error('Could not fit a stable gaze map. Please repeat calibration with steady lighting.');
+ return bestModel;
+}
+function predictWith(model,features){
+ const point=standardise(features,model.mean,model.std);let x=0,y=0;
+ for(let i=0;i<model.anchors.length;i++){
+  const weight=kernel(point,model.anchors[i],model.sigma);
+  x+=model.weightsX[i]*weight;y+=model.weightsY[i]*weight;
+ }
+ return{x,y};
+}
+function predict(features){return S.model?predictWith(S.model,features):null}
+
+class OneEuroFilter{
+ constructor(){this.value=null;this.derivative=0;this.lastRaw=null;this.lastTime=null}
+ alpha(cutoff,dt){const tau=1/(2*Math.PI*cutoff);return 1/(1+tau/dt)}
+ filter(value,time,minCutoff,beta){
+  if(this.lastTime===null||this.value===null){this.value=value;this.lastRaw=value;this.lastTime=time;return value}
+  const dt=Math.max(.008,Math.min(.12,(time-this.lastTime)/1000));
+  const rawDerivative=(value-this.lastRaw)/dt,derivativeAlpha=this.alpha(1,dt);
+  this.derivative=derivativeAlpha*rawDerivative+(1-derivativeAlpha)*this.derivative;
+  const valueAlpha=this.alpha(minCutoff+beta*Math.abs(this.derivative),dt);
+  this.value=valueAlpha*value+(1-valueAlpha)*this.value;
+  this.lastRaw=value;this.lastTime=time;return this.value;
+ }
+}
+function move(features,now){
+ const prediction=predict(features);
+ if(!prediction||!Number.isFinite(prediction.x)||!Number.isFinite(prediction.y))return;
+ const sensitivity=S.settings.sensitivity;
+ const raw={
+  x:Math.max(.012,Math.min(.988,.5+(prediction.x-.5)*sensitivity)),
+  y:Math.max(.012,Math.min(.988,.5+(prediction.y-.5)*sensitivity))
+ };
+ S.pointerHistory.push(raw);if(S.pointerHistory.length>3)S.pointerHistory.shift();
+ const medianAxis=axis=>{const values=S.pointerHistory.map(point=>point[axis]).sort((a,b)=>a-b);return values[Math.floor(values.length/2)]};
+ const robust={x:medianAxis('x'),y:medianAxis('y')};
+ if(!S.filters||now-S.lastMoveTime>650){S.filters={x:new OneEuroFilter(),y:new OneEuroFilter()};S.smooth={...robust}}
+ const smoothing=S.settings.smooth;
+ const minCutoff=2.3-smoothing*1.55;
+ const beta=.025+(1-smoothing)*.13;
+ const filtered={
+  x:S.filters.x.filter(robust.x,now,minCutoff,beta),
+  y:S.filters.y.filter(robust.y,now,minCutoff,beta)
+ };
+ if(S.smooth){
+  if(Math.abs(filtered.x-S.smooth.x)<.0007)filtered.x=S.smooth.x;
+  if(Math.abs(filtered.y-S.smooth.y)<.0007)filtered.y=S.smooth.y;
+ }
+ S.smooth=filtered;S.lastMoveTime=now;
+ const cursor=$('cursor');cursor.style.left=filtered.x*innerWidth+'px';cursor.style.top=filtered.y*innerHeight+'px';cursor.classList.add('show');
+ const currentHover=document.elementFromPoint(filtered.x*innerWidth,filtered.y*innerHeight)?.closest('button,a,input,textarea,select,label,[role="button"],[data-go]');
+ if(S.hover&&S.hover!==currentHover)S.hover.classList.remove('gazehover');
+ if(currentHover)currentHover.classList.add('gazehover');S.hover=currentHover||null;
+}
+
+async function collectTarget(){
+ for(let attempt=0;attempt<3;attempt++){
+  // Give the eyes time to move to the new target before sampling.
+  await wait(420);
+  const deadline=performance.now()+2300,rows=[];let lastFrameId=-1;
+  while(performance.now()<deadline){
+   if(S.cancelCalibration)throw new Error('Calibration cancelled. You can restart when ready.');
+   if(!S.running)throw new Error('Camera stopped during calibration.');
+   const data=S.data;
+   // Only use a frame once; repeated animation frames never inflate the sample count.
+   if(data&&data.frameId!==lastFrameId){
+    lastFrameId=data.frameId;
+    const eyesOpen=S.baselinesReady?eyesAreOpen(data,.66):(data.earR>.065&&data.earL>.065);
+    if(data.quality>=.42&&eyesOpen){
+     rows.push({f:[...data.features],pose:[...data.pose],quality:data.quality});
+    }
+   }
+   $('ovsub').textContent=`Collecting fresh eye frames · ${rows.length}`;
+   await wait(16);
+  }
+  if(rows.length<8){
+   if(attempt<2){$('ovsub').textContent='Waiting for enough fresh eye frames. Keep both eyes visible and look steadily at the target…';continue;}
+   throw new Error('The camera could not collect enough clear eye frames. Improve front lighting, centre your face and try again.');
+  }
+
+  const featureCenter=[0,1,2,3].map(j=>median(rows.map(row=>row.f[j])));
+  const featureScale=featureCenter.map((center,j)=>Math.max(.008,1.4826*median(rows.map(row=>Math.abs(row.f[j]-center)))));
+  const poseCenter=[0,1,2,3,4].map(j=>median(rows.map(row=>row.pose[j])));
+  const poseFloor=[.012,.012,.009,.035,.075];
+  const poseScale=poseCenter.map((center,j)=>Math.max(poseFloor[j],1.4826*median(rows.map(row=>Math.abs(row.pose[j]-center)))));
+  const ranked=rows.map(row=>{
+   const featureDistance=Math.sqrt(row.f.reduce((sum,value,j)=>sum+((value-featureCenter[j])/featureScale[j])**2,0)/4);
+   const poseDistance=Math.sqrt(row.pose.reduce((sum,value,j)=>sum+((value-poseCenter[j])/poseScale[j])**2,0)/5);
+   const poseStable=row.pose.every((value,j)=>Math.abs(value-poseCenter[j])<=poseScale[j]*5.5);
+   return {row,featureDistance,poseDistance,poseStable,score:featureDistance+poseDistance*.35};
+  });
+  let selected=ranked.filter(item=>item.featureDistance<5.2&&item.poseStable).map(item=>item.row);
+
+  // Some webcams have more natural head/landmark variation. If strict rejection
+  // leaves too few frames, keep the best-ranked clear frames rather than failing
+  // the same target repeatedly. The median still rejects isolated jumps.
+  if(selected.length<9){
+   selected=ranked.sort((a,b)=>a.score-b.score).slice(0,Math.max(9,Math.ceil(rows.length*.62))).map(item=>item.row);
+  }
+  if(selected.length<8){
+   if(attempt<2){$('ovsub').textContent='Signal shifted. Keep your face centred and look at the target…';continue;}
+   throw new Error('Your eye signal moved too much during calibration. Keep your face centred, hold still and retry.');
+  }
+  return {
+   center:[0,1,2,3].map(j=>median(selected.map(row=>row.f[j]))),
+   count:selected.length,
+   meanQuality:selected.reduce((sum,row)=>sum+row.quality,0)/selected.length
+  };
+ }
+ throw new Error('Could not capture this target. Please try calibration again.');
+}
+function updateTime(){
+ if(!S.started)return;
+ const seconds=Math.floor((Date.now()-S.started)/1000);
+ $('mtime').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+}
+async function calibrate(){
+ if(!S.running){go('tracking');return note('Start the camera before calibration.');}
+ if(S.calibrating)return;
+ $('calibrate').disabled=true;
+ S.calibrating=true;S.cancelCalibration=false;S.calibrated=false;S.model=null;S.smooth=null;S.filters=null;S.pointerHistory=[];S.armed=false;
+ $('wink-arm').disabled=true;$('winkstate').textContent='OFF';$('cursor').classList.remove('show');
+ const overlay=$('caloverlay'),target=$('target');overlay.classList.add('show');
+ $('calstate').textContent='IN PROGRESS';$('calmessage').textContent='Checking your eye signal';$('calhint').textContent='The scan adapts its number of targets to the quality of the captured data.';
+ const samples=[];let acceptedFrames=0;let plannedTotal=9;
+ const capturePoints=async(points,total)=>{
+  plannedTotal=total;
+  for(const [x,y] of points){
+   if(S.cancelCalibration)throw new Error('Calibration cancelled. You can restart when ready.');
+   const index=samples.length;
+   target.style.left=(x*100)+'%';target.style.top=(y*100)+'%';
+   $('ovtitle').textContent=`Target ${index+1} of ${plannedTotal}`;
+   $('ovsub').textContent='Look at the target with your eyes. Keep your head comfortably still.';
+   $('ovprogress').style.width=(index/plannedTotal*100)+'%';
+   $('calheading').textContent=`Adaptive calibration · ${index+1}/${plannedTotal}`;
+   $('calcount').textContent=`${index} of ${plannedTotal} targets captured · ${acceptedFrames} stable frames`;
+   const batch=await collectTarget();
+   samples.push({f:batch.center,t:[x,y],quality:batch.meanQuality});
+   acceptedFrames+=batch.count;
+   $('ovprogress').style.width=((index+1)/plannedTotal*100)+'%';
+   $('ovsub').textContent=`Captured ${batch.count} stable frames · signal ${Math.round(batch.meanQuality*100)}%`;
+   $('calcount').textContent=`${index+1} of ${plannedTotal} targets · ${acceptedFrames} stable frames`;
+  }
+ };
+ const assess=model=>{
+  const signal=samples.reduce((sum,sample)=>sum+(sample.quality??0),0)/samples.length;
+  const diagonal=Math.hypot(innerWidth,innerHeight);
+  const cvPixels=model.looError*diagonal;
+  return{signal,cvPixels,normalizedError:model.looError};
+ };
+ try{
+  // Stage 1: coarse 3 × 3 scan. A clean result can finish with only 9 targets.
+  await capturePoints(BASE_POINTS,9);
+  $('ovtitle').textContent='Reviewing scan quality';$('ovsub').textContent='Checking signal consistency and model fit…';
+  await wait(80);
+  let model=null,quality=null,pointCount=9;
+  let stageNote='';
+  const tryCurrentFit=()=>{
+   try{
+    const fitted=fit(samples);
+    return{model:fitted,quality:assess(fitted)};
+   }catch(error){
+    console.warn(`Calibration fit did not stabilise at ${samples.length} points; expanding the scan.`,error);
+    return null;
+   }
+  };
+  let result=tryCurrentFit();
+  if(result){model=result.model;quality=result.quality;}
+
+  // A failed or weak 9-point fit should trigger refinement, not terminate calibration.
+  const goodAtNine=!!result&&quality.signal>=.70&&quality.normalizedError<=.070;
+  if(!goodAtNine){
+   $('calmessage').textContent='Adding a little more detail';
+   $('calhint').textContent='The first scan needs more spatial samples. Adding 6 targets.';
+   $('ovtitle').textContent='Refining your scan';
+   await capturePoints(EXTRA_15_POINTS,15);
+   result=tryCurrentFit();pointCount=15;
+   if(result){model=result.model;quality=result.quality;}
+   const goodAtFifteen=!!result&&quality.signal>=.58&&quality.normalizedError<=.115;
+   if(!goodAtFifteen){
+    $('calmessage').textContent='Building a detailed map';
+    $('calhint').textContent='The scan still needs more detail. Adding 10 further targets.';
+    $('ovtitle').textContent='Adding final calibration points';
+    await capturePoints(EXTRA_25_POINTS,25);
+    result=tryCurrentFit();pointCount=25;
+    if(result){model=result.model;quality=result.quality;}
+   }
+  }
+  if(!model||!quality)throw new Error('A stable gaze map could not be fitted, even after the detailed scan. Improve front lighting, move a little closer to the camera, keep your head steady and recalibrate.');
+
+  if(S.cancelCalibration)throw new Error('Calibration cancelled. You can restart when ready.');
+  $('ovtitle').textContent='Finishing your gaze map';
+  $('ovsub').textContent='Applying the personalised mapping and stability checks…';
+  $('ovprogress').style.width='100%';
+  await wait(80);
+  S.model=model;S.calibrated=true;S.calibrationCount=acceptedFrames;S.smooth=null;S.filters=null;S.pointerHistory=[];
+  S.calibrationViewport={width:innerWidth,height:innerHeight,aspect:innerWidth/innerHeight};
+  const estimatedPixels=Math.round(quality.cvPixels);
+  const signalPercent=Math.round(quality.signal*100);
+  $('mcal').textContent='Ready';$('mapstate').textContent='Personal map active';
+  $('fitstate').textContent=`${estimatedPixels}px CV estimate`;
+  $('calstate').textContent=pointCount===9?'COMPLETE · 9':pointCount===15?'COMPLETE · 15':'COMPLETE · 25';
+  $('calheading').textContent=`Your ${pointCount}-point iris map is ready`;
+  $('calmessage').textContent='Calibration complete';
+  if(pointCount===9){
+   stageNote='Strong scan · 9 points were enough.';
+   $('calhint').textContent=`${signalPercent}% average eye-signal quality · ${acceptedFrames} stable frames · cross-validation estimate ${estimatedPixels}px. The scan was strong enough to finish with 9 points.`;
+  }else if(pointCount===15){
+   stageNote='Balanced scan · expanded to 15 points.';
+   $('calhint').textContent=`${signalPercent}% average eye-signal quality · ${acceptedFrames} stable frames · cross-validation estimate ${estimatedPixels}px. Six extra targets were added to improve the map.`;
+  }else{
+   stageNote='Detailed scan · expanded to 25 points.';
+   $('calhint').textContent=`${signalPercent}% average eye-signal quality · ${acceptedFrames} stable frames · cross-validation estimate ${estimatedPixels}px. The scan used all 25 points for the most detailed map available.`;
+  }
+  $('wink-arm').disabled=false;await wait(650);
+  note(`Calibration complete · ${pointCount} points. ${stageNote}`);go('tracking');
+ }catch(error){
+  console.error(error);S.calibrated=false;S.model=null;
+  $('calstate').textContent=S.cancelCalibration?'CANCELLED':'RETRY';$('calheading').textContent='Calibration needs another try';
+  $('calmessage').textContent='Please retry';$('calhint').textContent=error.message;
+  $('calcount').textContent='Calibration not completed';note(error.message);
+ }finally{
+  overlay.classList.remove('show');S.calibrating=false;$('calibrate').disabled=false;
+ }
+}
+
+const KEY_ROWS=[['Q','W','E','R','T','Y','U','I','O','P'],['A','S','D','F','G','H','J','K','L','⌫'],['Z','X','C','V','B','N','M',',','.','↵'],['SPACE','CLEAR']];
+function addKey(key){
+ const textarea=$('message'),start=textarea.selectionStart??textarea.value.length,end=textarea.selectionEnd??textarea.value.length;
+ if(key==='CLEAR'){textarea.value='';textarea.focus();return}
+ if(key==='⌫'){
+  const cutStart=start===end?Math.max(0,start-1):start;
+  textarea.value=textarea.value.slice(0,cutStart)+textarea.value.slice(end);
+  textarea.setSelectionRange(cutStart,cutStart);
+ }else{
+  const value=key==='SPACE'?' ':key==='↵'?'\n':key;
+  textarea.value=textarea.value.slice(0,start)+value+textarea.value.slice(end);
+  textarea.setSelectionRange(start+value.length,start+value.length);
+ }
+ textarea.focus();
+}
+for(const row of KEY_ROWS)for(const key of row){
+ const button=document.createElement('button');button.className='key'+(key==='SPACE'?' space':'')+(['⌫','↵','CLEAR'].includes(key)?' wide':'');
+ button.textContent=key;button.type='button';button.addEventListener('click',()=>addKey(key));$('keys').append(button);
+}
+$('cleartext').addEventListener('click',()=>$('message').value='');
+$('speak').addEventListener('click',()=>{
+ const text=$('message').value.trim();if(!text)return note('Write a message first.');
+ if(!('speechSynthesis'in window))return note('Text-to-speech is unavailable in this browser.');
+ speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+});
+$('smooth').addEventListener('input',event=>{S.settings.smooth=Number(event.target.value)/100;$('smoothval').textContent=event.target.value+'%'});
+$('sensitivity').addEventListener('input',event=>{S.settings.sensitivity=Number(event.target.value)/100;$('sensitivityval').textContent=event.target.value+'%'});
+$('winkratio').addEventListener('input',event=>{S.settings.ratio=Number(event.target.value)/100;$('winkval').textContent=event.target.value+'%'});
+$('feedback').addEventListener('change',event=>S.settings.feedback=event.target.checked);
+
+window.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&S.calibrating){S.cancelCalibration=true;note('Cancelling calibration…');return;}
+ if(event.key==='Escape'&&S.armed){
+  S.armed=false;$('wink-arm').textContent='Enable wink clicks';$('wink-arm').setAttribute('aria-pressed','false');$('wink-arm').classList.remove('primary');$('wink-arm').classList.add('secondary');
+  $('winkstate').textContent='OFF';note('Wink clicks disabled.');
+ }
+});
+window.addEventListener('resize',()=>{
+ S.smooth=null;S.filters=null;S.pointerHistory=[];
+ if(!S.calibrated||!S.calibrationViewport)return;
+ const previous=S.calibrationViewport;
+ const changed=Math.abs(innerWidth-previous.width)>40||Math.abs(innerHeight-previous.height)>40||Math.abs((innerWidth/innerHeight)-previous.aspect)>.045;
+ if(changed){
+  S.calibrated=false;S.model=null;S.armed=false;
+  $('mcal').textContent='Required';$('mapstate').textContent='Not calibrated';$('fitstate').textContent='—';
+  $('wink-arm').disabled=true;$('winkstate').textContent='OFF';
+  note('Display size changed. A fresh calibration is needed.');
+  if(S.running){
+   clearTimeout(S.resizeTimer);
+   S.resizeTimer=setTimeout(()=>{if(S.running&&!S.calibrating){go('calibration');void calibrate()}},700);
+  }
+ }
+});
+window.addEventListener('beforeunload',()=>S.stream?.getTracks().forEach(track=>track.stop()));
+
+</script>
+</body>
+</html>
